@@ -1,5 +1,7 @@
 # AI ecosystem research
 
+**Research by Ponraj Asirwadam Paulraj**
+
 Simple guides to eight AI tools. Each page covers the tools, models, prices, limits, and how to build and host a product with that AI.
 
 **Open the site:** https://pejuponraj-prog.github.io/ai-ecosystem/
