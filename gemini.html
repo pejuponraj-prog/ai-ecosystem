@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Ponraj Asirwadam Paulraj" />
+  <title>Google Gemini Ecosystem Guide — By Ponraj Asirwadam Paulraj</title>
+  <style>
+    :root {
+      --bg: #f8f9fc;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --muted: #5a6478;
+      --border: #dfe4ee;
+      --accent: #1a73e8;
+      --accent-soft: #e8f0fe;
+      --accent-dark: #1557b0;
+      --tag-bg: #eef2f8;
+      --warn-bg: #fff8e6;
+      --warn-border: #f2c94c;
+      --radius: 12px;
+      --max-w: 1020px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a73e8, #4b3fe0);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 720px;
+      font-size: 1.02rem;
+      opacity: 0.95;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .meta-date {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.85rem;
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav.toc .wrap {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.65rem 1.25rem;
+    }
+
+    nav.toc a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    nav.toc a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    main {
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.35rem;
+      color: #142240;
+    }
+
+    h3 {
+      margin: 1.2rem 0 0.5rem;
+      font-size: 1.08rem;
+      color: var(--accent-dark);
+    }
+
+    p {
+      margin: 0 0 0.8rem;
+    }
+
+    /* Section 2: Interactive Job Picker */
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .job-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .job-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .job-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .job-detail {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .job-detail h4 {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      color: var(--accent-dark);
+    }
+
+    .prompt-box {
+      margin-top: 0.65rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f4fa;
+      font-weight: 700;
+      color: #1f2b44;
+    }
+
+    /* Cards for Plans */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.75rem;
+    }
+
+    .plan-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--bg);
+    }
+
+    .plan-card.recommended {
+      border: 2px solid var(--accent);
+      background: #f4f8ff;
+    }
+
+    .plan-card h3 {
+      margin: 0 0 0.2rem;
+      color: var(--text);
+    }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-card ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+
+    .step-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    ul.clean {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    ul.clean li {
+      margin-bottom: 0.4rem;
+    }
+
+    a {
+      color: var(--accent-dark);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1rem 1.25rem 2.5rem;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 1.1rem;
+      }
+      th, td {
+        padding: 0.5rem;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Google Gemini Ecosystem</h1>
+      <p>A plain-English guide to Google's AI tools, models, pricing plans, and how to build a real product with them.</p>
+      <div class="meta-row">
+        <span class="meta-date">Created by: Ponraj Asirwadam Paulraj</span>
+        <span class="meta-date">Checked: 27 December 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Page sections">
+    <div class="wrap">
+      <a href="#intro">1. Intro</a>
+      <a href="#jobs">2. Jobs</a>
+      <a href="#ecosystem">3. Ecosystem</a>
+      <a href="#models">4. Models</a>
+      <a href="#plans">5. Plans</a>
+      <a href="#build">6. Build &amp; Host</a>
+      <a href="#limits">7. Limits &amp; UK</a>
+      <a href="#sources">8. Sources</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- 1. Introduction -->
+    <section id="intro">
+      <h2>1. What is Google Gemini?</h2>
+      <p><strong>Google Gemini</strong> is a family of AI models, apps, and developer tools made by <strong>Google</strong> (Google DeepMind and Google Cloud).</p>
+      <p>It handles text, images, audio, video, and code. You can use it for everyday chat, creative media, office documents, coding, and autonomous agents that run tasks for you.</p>
+    </section>
+
+    <!-- 2. What do you want to do? -->
+    <section id="jobs">
+      <h2>2. What do you want to do?</h2>
+      <p>Click any job below to see which tool to open, what it does, and one prompt to try.</p>
+      <div class="job-grid" id="jobGrid"></div>
+      <div class="job-detail" id="jobDetail" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. The whole ecosystem -->
+    <section id="ecosystem">
+      <h2>3. The whole ecosystem</h2>
+      <p>Every current tool in the Gemini ecosystem, grouped by how you use it.</p>
+
+      <h3>Talk</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Category</th><th>What it does</th><th>Plans included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Gemini App (Web, Android, iOS)</strong></td><td>Chat, phone &amp; laptop apps</td><td>Main chat assistant for questions, writing, and ideas on web and mobile.</td><td>Free, AI Plus, AI Pro, AI Ultra, Team, Enterprise</td></tr>
+            <tr><td><strong>Docs Live (voice in Docs, Gmail, Keep)</strong></td><td>Voice / Audio</td><td>Lets you speak rough ideas aloud and turns them into structured documents.</td><td>Rolling out to paid subscribers (exact tier split: Not confirmed)</td></tr>
+            <tr><td><strong>Gemini in Chrome</strong></td><td>Browser app</td><td>AI features built right into the Chrome desktop browser (UK rollout started July 2026) and iOS.</td><td>Free / standard Chrome users (tier limits: Not confirmed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Make</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Category</th><th>What it does</th><th>Plans included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Google Pics (Nano Banana)</strong></td><td>Images</td><td>Creates and edits images where every object can be changed on its own.</td><td>Google AI Pro, Google AI Ultra</td></tr>
+            <tr><td><strong>Google Flow (with Gemini Omni)</strong></td><td>Video &amp; Audio</td><td>AI filmmaking tool that generates and edits video clips and keeps character voices consistent.</td><td>Free (100/mo + 50/day credits), AI Plus (200/mo), AI Pro (1,000/mo), AI Ultra (10,000/mo)</td></tr>
+            <tr><td><strong>Gemini Notebook / NotebookLM</strong></td><td>Documents</td><td>Turns raw PDFs and articles into structured notes, Q&amp;A, and Video Overviews.</td><td>Free (limited), AI Pro (expanded), AI Ultra (highest)</td></tr>
+            <tr><td><strong>Gems</strong></td><td>No-code mini-apps</td><td>Lets you create and share custom AI mini-apps for repeat tasks without coding.</td><td>Free and paid plans (exact limits: Not confirmed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Build</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Category</th><th>What it does</th><th>Plans included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Firebase Studio</strong></td><td>Coding &amp; App building</td><td>Development environment with Agent Mode and Auto-run Mode to build full apps.</td><td>Developer / Google Cloud billing (exact consumer tier: Not confirmed)</td></tr>
+            <tr><td><strong>Google AI Studio &amp; Gemini API</strong></td><td>API &amp; Prototyping</td><td>Developer workspace and API to call Gemini models directly in your own code.</td><td>Pay-as-you-go API / Google Cloud</td></tr>
+            <tr><td><strong>Gemini Conductor</strong></td><td>Coding</td><td>Interviews you about your repo and keeps shared project docs (<code>product.md</code>, <code>tech_stack.md</code>).</td><td>Not confirmed</td></tr>
+            <tr><td><strong>Antigravity 2.0 (Desktop, CLI, SDK)</strong></td><td>Agents &amp; Coding</td><td>Desktop app, terminal CLI (replaces Gemini CLI), and SDK for building and running AI agents.</td><td>Developer / Enterprise (Enterprise connects to Google Cloud)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Connect</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Category</th><th>What it does</th><th>Plans included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A2A &amp; MCP Protocols</strong></td><td>Agent connections</td><td>Lets Gemini agents discover other agents (via Agent Cards) and pull live data from external tools.</td><td>Open protocols via SDK / API</td></tr>
+            <tr><td><strong>Gemini for Science (Science Skills)</strong></td><td>Research data</td><td>Connects Antigravity to more than 30 major life science databases.</td><td>Available on GitHub and inside Antigravity</td></tr>
+            <tr><td><strong>Dedicated Desktop App (Mac/Windows)</strong></td><td>Laptop app</td><td>No separate native Gemini desktop app confirmed; use Chrome, web app, or Antigravity 2.0 desktop app for agents.</td><td>Not confirmed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Leave it running</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>Category</th><th>What it does</th><th>Plans included</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Antigravity 2.0 Background Tasks</strong></td><td>Agents</td><td>Runs multiple agents in parallel on a schedule in the background.</td><td>Developer / Enterprise</td></tr>
+            <tr><td><strong>Daily Brief</strong></td><td>Agents</td><td>Compiles a morning summary from your inbox, calendar, and tasks with next steps.</td><td>Expected in the Gemini app (separate pricing: none announced)</td></tr>
+            <tr><td><strong>Android Halo</strong></td><td>Background UI</td><td>Space on Android to watch live updates and task progress from agents like Gemini Spark.</td><td>Rolling out on Android (plan requirement: Not confirmed)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Models -->
+    <section id="models">
+      <h2>4. Current models &amp; API prices</h2>
+      <p>Prices below are Google Cloud Model Garden global rates per <strong>1 million tokens</strong> (non-global regions cost slightly more). <em>Note:</em> Gemini 4 Neon, Hydrogen, Helium, and Titanium include cache write pricing effective 12 January 2027.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Best for</th>
+              <th>Input (/1M tokens)</th>
+              <th>Cache read (/1M)</th>
+              <th>Output (/1M tokens)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini 4 Hydrogen</strong></td>
+              <td>Fast, lower-cost multimodal tasks (text, image, video, audio)</td>
+              <td>$1.50</td>
+              <td>$0.075</td>
+              <td>$7.50</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Helium</strong></td>
+              <td>General multimodal work at the same cost tier as Hydrogen (also has Cyber Permissive variant)</td>
+              <td>$1.50</td>
+              <td>$0.075</td>
+              <td>$7.50</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Neon</strong></td>
+              <td>Balanced flagship multimodal reasoning (also has Cyber Permissive variant)</td>
+              <td>$3.00</td>
+              <td>$0.15</td>
+              <td>$15.00</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Carbon</strong></td>
+              <td>Heavy multimodal work (price from 1 Dec 2026; was $2/$10 through 30 Nov 2026)</td>
+              <td>$4.00</td>
+              <td>$0.20</td>
+              <td>$20.00</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 4 Argon</strong></td>
+              <td>Heavy multimodal work (price from 1 Dec 2026; was $2/$10 through 30 Nov 2026)</td>
+              <td>$4.00</td>
+              <td>$0.20</td>
+              <td>$20.00</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini Titanium</strong></td>
+              <td>Highest-tier model for maximum capability</td>
+              <td>$6.00</td>
+              <td>$0.30</td>
+              <td>$30.00</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini 3.5 Flash</strong></td>
+              <td>Fast agentic and coding tasks (launched at Google I/O 2026)</td>
+              <td>Not confirmed</td>
+              <td>Not confirmed</td>
+              <td>Not confirmed</td>
+            </tr>
+            <tr>
+              <td><strong>Gemma 4 (Open)</strong></td>
+              <td>Open-weight reasoning and agentic workflows (Apache 2.0 license)</td>
+              <td>Self-hosted</td>
+              <td>N/A</td>
+              <td>Self-hosted</td>
+            </tr>
+            <tr>
+              <td><strong>EmbeddingGemma 2 (Open)</strong></td>
+              <td>On-device search across text, code, images, and audio</td>
+              <td>Self-hosted</td>
+              <td>N/A</td>
+              <td>Self-hosted</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Plans -->
+    <section id="plans">
+      <h2>5. Plans &amp; monthly prices</h2>
+      <p>Official prices are listed in USD on Google's subscription page. UK GBP equivalents are <strong>Not confirmed</strong> on the page checked.</p>
+
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h3>Free</h3>
+          <div class="price">$0 / month</div>
+          <ul>
+            <li>Everyday questions, writing, and ideas</li>
+            <li>15 GB cloud storage</li>
+            <li>Limited Gemini Notebook</li>
+            <li>100/mo + 50/day Google Flow credits</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <h3>Google AI Plus</h3>
+          <div class="price">$4.99 / month</div>
+          <ul>
+            <li>More Gemini access than Free</li>
+            <li>Essential productivity tools</li>
+            <li>200/mo Google Flow credits</li>
+          </ul>
+        </div>
+
+        <div class="plan-card recommended">
+          <h3>Google AI Pro ★</h3>
+          <div class="price">$19.99 / month</div>
+          <ul>
+            <li>Expanded Gemini access (incl. Gemini 4 Neon)</li>
+            <li>Larger Gemini Notebook</li>
+            <li>1,000/mo Google Flow credits</li>
+            <li>Bundled Google subscriptions</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <h3>Google AI Ultra</h3>
+          <div class="price">$99.99 or $199.99 / mo</div>
+          <ul>
+            <li>5x ($99.99) or 20x ($199.99) tier</li>
+            <li>Highest access &amp; exclusive features</li>
+            <li>2,000 to 10,000/mo Google Flow credits</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <h3>Team Standard</h3>
+          <div class="price">$20/seat/mo (annual)</div>
+          <ul>
+            <li>$25/seat/mo if billed monthly</li>
+            <li>Built for teams and small businesses</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <h3>Team Premium</h3>
+          <div class="price">$100/seat/mo (annual)</div>
+          <ul>
+            <li>$125/seat/mo if billed monthly</li>
+            <li>5x more usage than Team Standard</li>
+          </ul>
+        </div>
+
+        <div class="plan-card">
+          <h3>Enterprise</h3>
+          <div class="price">$30/seat/mo (annual)</div>
+          <ul>
+            <li>$35/seat/mo if billed monthly</li>
+            <li>Enterprise controls for large organizations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Best first choice for work:</strong> For a solo worker, <strong>Google AI Pro ($19.99/mo)</strong> gives the best balance of expanded Gemini 4 Neon access, larger Notebooks, and 1,000 Flow credits without jumping to $99.99/mo. For a small team that needs shared seats, start with <strong>Team Standard ($20/seat/mo billed annually)</strong>.
+      </div>
+    </section>
+
+    <!-- 6. How to build and host -->
+    <section id="build">
+      <h2>6. How to build and host your own product with Gemini</h2>
+      <p>The Gemini chat app itself does <strong>not</strong> host public web products. To host a real product, pair Gemini with <strong>Firebase</strong> and <strong>Google Cloud</strong>.</p>
+
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h4>Plan</h4>
+          <p>Use <strong>Gemini Conductor</strong> or the Gemini app to write your product spec (<code>product.md</code>) and tech stack (<code>tech_stack.md</code>).</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h4>Prototype</h4>
+          <p>Test prompts and pick a model (such as <strong>Gemini 4 Hydrogen</strong> or <strong>Neon</strong>) inside <strong>Google AI Studio</strong>.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h4>Build</h4>
+          <p>Use <strong>Firebase Studio</strong> (Agent Mode) for app code, and <strong>Antigravity 2.0 SDK</strong> if your app needs background agents.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">4</span>
+          <h4>Test</h4>
+          <p>Run automated checks with <strong>Antigravity CLI</strong> and test edge cases, timeouts, and token usage before launch.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">5</span>
+          <h4>Go live</h4>
+          <p>Host your app and database on <strong>Firebase</strong> and serve model calls through <strong>Google Cloud</strong> (Gemini platform / Model Garden).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Where it is not the right tool -->
+    <section id="limits">
+      <h2>7. Limits &amp; what is not available in the UK</h2>
+      <ul class="clean">
+        <li><strong>UK restriction on some connected apps:</strong> Google's help page states that certain connected app features in Gemini Apps are <em>not</em> available in the United Kingdom, the EEA, Switzerland, or Nigeria.</li>
+        <li><strong>Long completion billing rule:</strong> Starting 13 November 2026, if a model completion goes over 32K tokens, you are charged for retrievable token usage even if the request fails due to a timeout.</li>
+        <li><strong>Regional API pricing:</strong> Non-global (data-residency) API endpoints cost more per 1M tokens than global endpoints.</li>
+        <li><strong>Not a standalone host:</strong> The consumer Gemini app cannot host a public website or SaaS backend on its own.</li>
+        <li><strong>Feature rollouts vary:</strong> Features announced at Google I/O 2026 (such as Docs Live, Google Pics, and Android Halo) roll out in stages, so exact UK dates for every feature are <strong>Not confirmed</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Sources -->
+    <section id="sources">
+      <h2>8. Sources (all checked 27 December 2026)</h2>
+      <ul class="clean">
+        <li><a href="https://gemini.google/subscriptions/" target="_blank" rel="noopener">Google Gemini Subscriptions (Plans &amp; Pricing)</a></li>
+        <li><a href="https://cloud.google.com/model-garden/pricing" target="_blank" rel="noopener">Google Cloud — Gemini platform model pricing</a></li>
+        <li><a href="https://support.google.com/gemini/table/17434654?hl=en-GB" target="_blank" rel="noopener">Google Gemini Help — Connected apps availability (UK)</a></li>
+        <li><a href="https://blog.google/products-and-platforms/products/chrome/were-expanding-gemini-in-chrome-to-users-in-the-uk/" target="_blank" rel="noopener">Google Blog — Expanding Gemini in Chrome to the UK (14 July 2026)</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/" target="_blank" rel="noopener">Google Blog — Google's 2026 year in review (18 December 2026)</a></li>
+        <li><a href="https://www.datacamp.com/blog/google-i-o-2026" target="_blank" rel="noopener">DataCamp — Google I/O 2026: The Start of the Agentic Gemini Era (20 May 2026)</a></li>
+        <li><a href="https://medium.com/@kuntal-c/mastering-the-gemini-ecosystem-a-2026-guide-to-production-grade-ai-agents-53cc79130cab" target="_blank" rel="noopener">Medium — Mastering the Gemini Ecosystem: A 2026 Guide (1 January 2026)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Solely created by <strong>Ponraj Asirwadam Paulraj</strong>. Built as a single offline-ready HTML file. Data verified from official Google pages and 2026 coverage on 27 December 2026.
+  </footer>
+
+  <script>
+    const jobs = [
+      {
+        title: "Write or summarise an email",
+        tool: "Gemini App (Web/Mobile) or Docs Live",
+        does: "Drafts clear replies, tightens tone, or turns spoken notes into clean text.",
+        prompt: "Turn these rough notes into a polite 4-sentence email confirming Tuesday at 10am."
+      },
+      {
+        title: "Turn PDFs into study notes",
+        tool: "Gemini Notebook / NotebookLM",
+        does: "Reads uploaded PDFs and articles to build notes, Q&A, and Video Overviews.",
+        prompt: "Summarise this PDF into 5 key bullet points and list 3 questions I should check."
+      },
+      {
+        title: "Create or edit an image",
+        tool: "Google Pics (Nano Banana)",
+        does: "Generates images where every object can be edited separately.",
+        prompt: "Create a clean product photo of a glass water bottle on a wooden desk, morning light."
+      },
+      {
+        title: "Make or edit a short video",
+        tool: "Google Flow (with Gemini Omni)",
+        does: "Plans, generates, and edits video clips while keeping voices and characters consistent.",
+        prompt: "Create a 10-second clip of a barista pouring coffee in a sunny shop, warm natural sound."
+      },
+      {
+        title: "Build a no-code mini-app",
+        tool: "Gems",
+        does: "Packages custom instructions into a reusable mini-app you can share without code.",
+        prompt: "Build a Gem that checks blog drafts for simple English and flags sentences over 20 words."
+      },
+      {
+        title: "Write code or build an app",
+        tool: "Firebase Studio (Agent Mode)",
+        does: "Generates app features, edits project files, and helps connect to Firebase hosting.",
+        prompt: "Create a simple mobile-friendly habit tracker page that saves daily checkmarks."
+      },
+      {
+        title: "Run background AI agents",
+        tool: "Antigravity 2.0 (Desktop / CLI / SDK)",
+        does: "Runs multiple agents in parallel on scheduled background tasks.",
+        prompt: "Set up an agent to check our GitHub issues each morning and group urgent bugs."
+      },
+      {
+        title: "Get a morning task digest",
+        tool: "Daily Brief (in Gemini App)",
+        does: "Pulls your inbox, calendar, and tasks into one summary with suggested next steps.",
+        prompt: "Give me today's top 3 priorities from my calendar and unread emails."
+      }
+    ];
+
+    const grid = document.getElementById("jobGrid");
+    const detail = document.getElementById("jobDetail");
+
+    function renderDetail(index) {
+      const job = jobs[index];
+      detail.innerHTML = `
+        <h4>${job.tool}</h4>
+        <p><strong>What it does:</strong> ${job.does}</p>
+        <p><strong>Example prompt:</strong></p>
+        <div class="prompt-box">${job.prompt}</div>
+      `;
+      document.querySelectorAll(".job-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    jobs.forEach((job, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "job-btn" + (i === 0 ? " active" : "");
+      btn.textContent = job.title;
+      btn.addEventListener("click", () => renderDetail(i));
+      grid.appendChild(btn);
+    });
+
+    renderDetail(0);
+  </script>
+</body>
+</html>

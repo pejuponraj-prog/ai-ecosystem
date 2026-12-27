@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical guide to the ChatGPT and OpenAI ecosystem, checked 27 December 2026.">
+<title>ChatGPT & OpenAI — Ecosystem Guide</title>
+<style>
+:root{--ink:#17211d;--muted:#64716b;--paper:#f5f7f4;--card:#fff;--line:#dfe6e0;--green:#087f5b;--green2:#e4f4ed;--dark:#10251e;--gold:#f2c66d;--shadow:0 12px 32px rgba(22,45,34,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#04563e}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:var(--dark);color:#fff;padding:22px 0 66px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:750;letter-spacing:.02em}.checked{font-size:.82rem;color:#c4d7cd}
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}nav a{color:#d5e7de;font-size:.9rem;text-decoration:none}
+.hero{padding:62px 0 12px;max-width:800px}.eyebrow{color:#9de0c2;text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:750}
+h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.03;letter-spacing:-.055em;margin:14px 0 20px}
+.hero p{font-size:1.13rem;color:#d4e1da;max-width:690px}.hero .note{font-size:.88rem;color:#a9c0b5}
+main{padding:34px 0 80px}section{margin:0 0 54px;scroll-margin-top:20px}
+h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.035em;line-height:1.15;margin:0 0 12px}
+h3{font-size:1.1rem;line-height:1.3;margin:0 0 8px}
+.lead{color:var(--muted);max-width:800px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.job-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.job{border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px;text-align:left;cursor:pointer;font:inherit;font-weight:650;color:var(--ink);min-height:88px;transition:.15s}
+.job:hover,.job.active{border-color:var(--green);background:var(--green2);transform:translateY(-1px)}
+.job span{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-top:4px}
+.detail{margin-top:14px;background:var(--dark);color:#fff;border-radius:18px;padding:22px;min-height:160px}
+.detail p{color:#d6e5dd;margin:7px 0}.detail strong{color:#9de0c2}
+.prompt{background:#1d382d;border:1px solid #365848;border-radius:12px;padding:13px 15px;color:#fff;margin-top:12px}
+.tag{display:inline-block;background:var(--green2);color:#075d43;padding:4px 9px;border-radius:99px;font-size:.75rem;font-weight:750;margin-bottom:10px}
+.tool{padding:17px 0;border-top:1px solid var(--line)}.tool:first-child{border-top:0;padding-top:0}
+.tool p{margin:5px 0;color:var(--muted)}.plans{font-size:.86rem;color:#405148}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 8px;margin:3px 3px 0 0;background:#f8faf8;font-size:.76rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);font-size:.93rem}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1ec;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+.callout{background:var(--green2);border-left:4px solid var(--green);padding:15px 18px;border-radius:8px;margin:18px 0}
+.warning{background:#fff5df;border-left:4px solid #c58a18;padding:15px 18px;border-radius:8px;margin:18px 0}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;background:var(--green);color:#fff;border-radius:50%;width:29px;height:29px;font-weight:750;margin-bottom:12px}
+small,.small{font-size:.84rem;color:var(--muted)}
+ul{padding-left:20px}li{margin:5px 0}
+.source-list{columns:2;column-gap:32px}.source-list li{break-inside:avoid;margin:0 0 9px}
+footer{background:var(--dark);color:#c6d8cf;padding:28px 0;font-size:.85rem}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){.job-list{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.source-list{columns:1}nav{gap:12px}.top{align-items:flex-start;flex-direction:column}table{display:block;overflow-x:auto;white-space:normal}}
+@media(max-width:420px){.wrap{width:min(100% - 24px,1120px)}.steps{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="brand">OPENAI / FIELD GUIDE</div><div class="checked">Research checked: 27 December 2026</div></div>
+  <nav aria-label="Main navigation">
+   <a href="#start">Start here</a><a href="#ecosystem">Ecosystem</a><a href="#models">Models & API</a><a href="#plans">Plans</a><a href="#build">Build a product</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+  </nav>
+  <div class="hero">
+   <div class="eyebrow">A simple guide to the full ecosystem</div>
+   <h1>One AI workspace.<br>Many ways to work.</h1>
+   <p>ChatGPT is an AI assistant. OpenAI makes it. You can use it to talk, research, write, analyse files, create images, code, and connect other services. Developers can use OpenAI models through an API to build their own products.</p>
+   <p class="note">This guide focuses on current, documented products. Features and limits can vary by country, plan, account, app version, and rollout.</p>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<section id="start">
+ <h2>1. What is ChatGPT?</h2>
+ <p class="lead">ChatGPT is OpenAI’s conversational AI product. It understands instructions and can work with text, images, files, voice, data, and connected tools. OpenAI is the company that develops ChatGPT and the models behind it.</p>
+ <div class="callout"><strong>Important:</strong> A ChatGPT subscription pays for use inside ChatGPT. It does not automatically pay for API use in your own website or app. API use is billed separately.</div>
+</section>
+
+<section id="jobs">
+ <h2>2. What do you want to do?</h2>
+ <p class="lead">Choose a job. The guide will show you where to start and a prompt you can copy.</p>
+ <div class="job-list" role="group" aria-label="Choose a job">
+  <button class="job active" data-job="research">Research a topic<span>Find and compare sources</span></button>
+  <button class="job" data-job="write">Write documents<span>Emails, reports, lessons</span></button>
+  <button class="job" data-job="talk">Talk by voice<span>Speak and listen</span></button>
+  <button class="job" data-job="image">Create an image<span>Make or edit pictures</span></button>
+  <button class="job" data-job="data">Analyse data<span>Excel, CSV, charts</span></button>
+  <button class="job" data-job="code">Build software<span>Write and test code</span></button>
+  <button class="job" data-job="automate">Automate a task<span>Repeat or monitor work</span></button>
+  <button class="job" data-job="connect">Use my other apps<span>Search connected services</span></button>
+ </div>
+ <div class="detail" id="job-detail" aria-live="polite">
+  <span class="tag">OPEN THIS</span><h3>ChatGPT → Deep research</h3>
+  <p>It searches across sources and prepares a longer report with citations. Use it for questions that need careful research.</p>
+  <div class="prompt"><strong>Example prompt:</strong> Research the UK market for online maths tutoring. Use official sources first. Compare prices, demand, and risks. Cite every important claim.</div>
+ </div>
+</section>
+
+<section id="ecosystem">
+ <h2>3. The whole ecosystem</h2>
+ <p class="lead">These are the main current products and capabilities in the OpenAI ecosystem. Plan access is shown at a high level. Limits and regional rollouts apply.</p>
+
+ <div class="card">
+  <h3> TALK — communicate and understand</h3>
+  <div class="tool"><h3>ChatGPT Chat, Search and Deep research</h3><p>Ask questions, search the web, compare sources, and create cited research reports.</p><div class="plans">Plans: Free, Go, Plus, Pro, Business, Enterprise and Edu; research limits vary.</div></div>
+  <div class="tool"><h3>ChatGPT Voice (GPT-Live)</h3><p>Speak naturally and hear spoken answers. Eligible mobile users can also share camera video or their screen.</p><div class="plans">Plans: Voice is available across plans with different limits. Live video and screen sharing require an eligible plan and supported mobile app.</div></div>
+  <div class="tool"><h3>Documents and file understanding</h3><p>Upload PDFs, Word-style documents, presentations, spreadsheets, text files, images, and supported audio/video. Ask for summaries, comparisons, or analysis.</p><div class="plans">Plans: Documents and images on Free and paid plans with limits. Audio uploads need an eligible paid plan. Video understanding is documented for GPT-6.3 Astra Work and Codex on Plus, Pro, Business and Enterprise.</div></div>
+  <div class="tool"><h3>Phone calling — 1-800-ChatGPT</h3><p>Experimental phone access without an account, by calling the official US number.</p><div class="plans">Plans: No subscription required, but phone calls are for US and Canadian numbers only. UK phone-call access: Not available according to the current help page.</div></div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <h3> MAKE — create content</h3>
+  <div class="tool"><h3>ChatGPT Images</h3><p>Create new images and edit uploaded images. Image generation is available in the ChatGPT apps and web.</p><div class="plans">Plans: All ChatGPT plans in supported countries, with different usage limits.</div></div>
+  <div class="tool"><h3>Audio generation and transcription API</h3><p>Developers can create speech, transcribe audio, and build real-time voice experiences.</p><div class="plans">Plans: API pay-as-you-go; not included in ChatGPT subscriptions.</div></div>
+  <div class="tool"><h3>Video generation</h3><p>Sora was OpenAI’s video generation product, but it is no longer a current option.</p><div class="plans">Plans: Sora web/app ended 26 April 2026. Sora API ended 24 September 2026. A replacement OpenAI video-generation product: Not confirmed.</div></div>
+  <div class="tool"><h3>Slides, tables and charts</h3><p>ChatGPT can help prepare presentations, interactive tables, charts, and other work outputs.</p><div class="plans">Plans: Available through ChatGPT tools; access and limits depend on plan and workspace.</div></div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <h3> BUILD — make software and agents</h3>
+  <div class="tool"><h3>Codex</h3><p>An AI coding agent. It can write, review, debug, and change code. Use the desktop app, CLI, IDE extension, or supported cloud workflow.</p><div class="plans">Plans: Codex access exists across ChatGPT plans, with limits. Codex Cloud is available on eligible Plus, Pro, Business, Enterprise, Healthcare and Education accounts; not Free or Go.</div></div>
+  <div class="tool"><h3>OpenAI API</h3><p>Use models in your own website, mobile app, business system, or software product.</p><div class="plans">Plans: Developer API account with separate usage billing. No ChatGPT subscription required.</div></div>
+  <div class="tool"><h3>Responses API, Agents API and Agents SDK</h3><p>Build AI features and agents that use tools, call your functions, work through steps, and keep task state.</p><div class="plans">Plans: API billing. Agents API can use an OpenAI-managed agent runtime and sandbox; Agents SDK runs in your application.</div></div>
+  <div class="tool"><h3>Apps SDK and ChatKit</h3><p>Build interactive apps for ChatGPT or add an embedded chat experience to your own product.</p><div class="plans">Plans: Developer tools. Hosting and deployment depend on your app architecture. A complete no-code public website/app builder: Not confirmed.</div></div>
+  <div class="tool"><h3>Custom GPTs</h3><p>Custom GPT creation and publishing have been retired for personal ChatGPT accounts. Do not start a new product plan around this feature.</p><div class="plans">Plans: New creation is unavailable on Free, Go, Plus and Pro. Existing GPT retirement began 11 December 2026, subject to limited workspace deferrals.</div></div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <h3> CONNECT — bring your services together</h3>
+  <div class="tool"><h3>Apps and Plugins directory</h3><p>Connect supported services such as cloud storage, workplace tools, and other apps. ChatGPT can search their data or take approved actions.</p><div class="plans">Plans: Depends on the app, region, plan, workspace admin, and permissions. Not every integration is available to every account.</div></div>
+  <div class="tool"><h3>Projects and Library</h3><p>Keep chats, files, and instructions together for a long-running project. Library stores supported files.</p><div class="plans">Plans: Projects are available across Free and paid plans. Sharing and limits vary by plan.</div></div>
+  <div class="tool"><h3>Desktop and mobile apps</h3><p>Official ChatGPT apps are available for iOS, Android, Windows and macOS. Use the same account across supported devices.</p><div class="plans">Plans: App download is free; features follow the signed-in plan and device support.</div></div>
+  <div class="tool"><h3>WhatsApp messaging</h3><p>ChatGPT messaging is available again for eligible WhatsApp country codes in the EEA and Türkiye. Access depends on the phone number and rollout.</p><div class="plans">UK number eligibility: Not confirmed by the current country-code list. Do not assume a +44 number works.</div></div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <h3> LEAVE IT RUNNING — ongoing work</h3>
+  <div class="tool"><h3>Scheduled Tasks</h3><p>Run a one-time or recurring task, or monitor for supported changes and events. Review the task and permissions.</p><div class="plans">Plans: Free, Go, Plus, Pro, Business, Enterprise and Edu, subject to account settings. Active task limits differ by plan.</div></div>
+  <div class="tool"><h3>Dots</h3><p>A proactive assistant with its own computer and connected apps. It can keep working on a goal between conversations while you review its work.</p><div class="plans">Plans: Plus and Pro for adults in supported regions including the UK; Business Standard/Premium; eligible Enterprise, Edu and Healthcare workspaces.</div></div>
+  <div class="tool"><h3>Agents API sessions</h3><p>Developers can run longer-lived agents in a managed environment, follow progress, and continue a session later.</p><div class="plans">Plans: API usage billing. OpenAI hosts the agent harness/sandbox, not your public customer website.</div></div>
+ </div>
+</section>
+
+<section id="models">
+ <h2>4. Models and API prices</h2>
+ <p class="lead">The ChatGPT model picker and the developer API model list are not identical. The table below gives the current flagship API models and their standard short-context text token rates shown by OpenAI.</p>
+ <table>
+  <thead><tr><th>Model</th><th>Best for</th><th>API input</th><th>API output</th></tr></thead>
+  <tbody>
+   <tr><td><strong>GPT-6.3 Astra</strong></td><td>Hardest projects and complex reasoning.</td><td>$8 / 1M tokens</td><td>$40 / 1M tokens</td></tr>
+   <tr><td><strong>GPT-6.2 Sol</strong></td><td>Everyday work, coding, and agents at scale.</td><td>$2 / 1M tokens</td><td>$10 / 1M tokens</td></tr>
+   <tr><td><strong>GPT-6.1 Terra</strong></td><td>Fast visual reasoning, computer use, and clear writing.</td><td>$1 / 1M tokens</td><td>$5 / 1M tokens</td></tr>
+   <tr><td><strong>GPT-6 Luna</strong></td><td>Efficient, focused, high-volume tasks.</td><td>$0.10 / 1M tokens</td><td>$0.50 / 1M tokens</td></tr>
+  </tbody>
+ </table>
+ <div class="callout"><strong>How to read API prices:</strong> These are USD standard rates per one million text tokens, for short context. Cached input, long context, faster tiers, batch processing, images, and audio have separate prices. The API pricing page is the source of truth before you launch.</div>
+ <p>Other API costs include image generation, real-time audio, speech, transcription, tools, and hosted agent environments. They are not all priced like text tokens. Check the <a href="https://platform.openai.com/pricing" target="_blank" rel="noopener">full API price list</a> and its calculators.</p>
+</section>
+
+<section id="plans">
+ <h2>5. Plans and prices</h2>
+ <p class="lead">Prices below are the published USD reference prices where the official pages provide them. OpenAI’s live pricing page can display local currency. The exact GBP price for a UK account was not confirmed in the pages checked, so this guide does not convert dollars into pounds.</p>
+ <table>
+  <thead><tr><th>Plan</th><th>Published price</th><th>What it is for</th></tr></thead>
+  <tbody>
+   <tr><td><strong>Free</strong></td><td>$0</td><td>Everyday chat, limited uploads, images, voice, research, and tools.</td></tr>
+   <tr><td><strong>Go</strong></td><td>$8/month US reference; UK GBP price: Not confirmed</td><td>More messages, uploads, images, data analysis, and memory than Free.</td></tr>
+   <tr><td><strong>Plus</strong></td><td>$20/month US reference; UK GBP price: Not confirmed</td><td>More advanced reasoning, research, tools, voice, image work, Codex, and Dots in supported regions.</td></tr>
+   <tr><td><strong>Pro 100</strong></td><td>$100/month</td><td>Higher weekly usage for heavy individual work.</td></tr>
+   <tr><td><strong>Pro 200</strong></td><td>$200/month</td><td>More weekly usage and Ultrafast for GPT-6.2 Sol Work.</td></tr>
+   <tr><td><strong>Pro 500</strong></td><td>$500/month</td><td>Highest Pro usage tier and broader Ultrafast access.</td></tr>
+   <tr><td><strong>Business Standard</strong></td><td>$25/user/month monthly; $20/user/month billed annually</td><td>Team workspace, ChatGPT and Codex, admin controls, integrations, central billing, and business data not used for training by default.</td></tr>
+   <tr><td><strong>Business Premium</strong></td><td>$125/user/month monthly; $100/user/month billed annually</td><td>Business Standard features with higher ChatGPT and Codex usage.</td></tr>
+   <tr><td><strong>Enterprise</strong></td><td>Contact sales; public fixed price: Not confirmed</td><td>Large organisations needing enterprise controls, security, support, and deployment options.</td></tr>
+   <tr><td><strong>Edu</strong></td><td>Contact OpenAI; public fixed price: Not confirmed</td><td>University-wide AI access and education administration.</td></tr>
+   <tr><td><strong>Healthcare</strong></td><td>Public fixed price: Not confirmed</td><td>Eligible healthcare organisations and regulated workflows.</td></tr>
+   <tr><td><strong>Teachers</strong></td><td>Free for verified US K–12 educators through June 2027; UK availability: Not confirmed</td><td>Education-focused access for eligible US school teachers.</td></tr>
+  </tbody>
+ </table>
+ <div class="callout"><strong>Best first choice for work:</strong> Plus is the sensible starting point for one person. It adds stronger reasoning, more research, file and image capacity, voice, Codex, and proactive tools without the high cost of Pro. Upgrade only if you regularly hit its limits. For a team, compare Business Standard because it adds shared administration and business data controls.</div>
+ <p class="small">API usage is separate from these plans. A Pro plan may show an API-credit benefit in the pricing page, but eligibility, amount, activation, and expiry rules apply. Check your account before relying on it.</p>
+</section>
+
+<section id="build">
+ <h2>6. Build and host your own product</h2>
+ <p class="lead">A practical route is to use ChatGPT to plan, Codex to build, the API to power AI features, and a separate cloud host to run your product.</p>
+ <div class="steps">
+  <div class="step"><h3>Plan</h3><p>Use ChatGPT Plus to define users, problems, features, pricing, and a simple product brief.</p></div>
+  <div class="step"><h3>Prototype</h3><p>Make screen sketches and a clickable demo. Test the idea with real users before writing the full system.</p></div>
+  <div class="step"><h3>Build</h3><p>Use Codex to write the front end and back end. Use the OpenAI API for chat, images, speech, or agents.</p></div>
+  <div class="step"><h3>Test</h3><p>Ask Codex to write tests. Check security, privacy, costs, speed, accessibility, and real user journeys.</p></div>
+  <div class="step"><h3>Go live</h3><p>Deploy the website and database to a hosting provider. Monitor errors, API spend, and user feedback.</p></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="card"><h3>Which OpenAI tools?</h3><ul><li><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> — planning and product decisions.</li><li><a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a> — code, tests, and changes.</li><li><a href="https://platform.openai.com/" target="_blank" rel="noopener">OpenAI API</a> — AI features inside the product.</li><li><a href="https://developers.openai.com/api/docs/guides/agents" target="_blank" rel="noopener">Agents tools</a> — multi-step workflows.</li></ul></div>
+  <div class="card"><h3>Where should I host it?</h3><p>OpenAI provides model APIs and some managed agent execution. It is not a general-purpose host for your public website, customer database, or complete app.</p><p>For a typical web app, consider <a href="https://vercel.com/" target="_blank" rel="noopener">Vercel</a> for the front end, and a managed database such as <a href="https://supabase.com/" target="_blank" rel="noopener">Supabase</a>. Other cloud providers can also work. Choose based on security, location, scale, and cost.</p></div>
+ </div>
+ <div class="warning"><strong>Security rule:</strong> Never put an OpenAI API key in browser code or a public mobile app. Keep it on your server. Add user login, rate limits, privacy notices, logging controls, and spending limits before launch.</div>
+</section>
+
+<section id="limits">
+ <h2>7. Where ChatGPT is not the right tool</h2>
+ <div class="grid">
+  <div class="card"><h3>It can be wrong</h3><p>It can invent facts, misunderstand a file, or miss important context. Check important legal, medical, financial, and safety information with trusted sources and qualified people.</p></div>
+  <div class="card"><h3>It is not a video studio today</h3><p>Sora web/app and API have been discontinued. A current OpenAI text-to-video product was Not confirmed in the official pages checked.</p></div>
+  <div class="card"><h3>It is not a no-code app host</h3><p>ChatGPT can help design and code a product. You still need a deployment host, database, authentication, monitoring, and ongoing maintenance.</p></div>
+  <div class="card"><h3>It does not replace expert work</h3><p>It cannot guarantee correct research, secure code, regulatory compliance, or a successful business. Human review and real-world testing remain necessary.</p></div>
+  <div class="card"><h3>Some tools are region-limited</h3><p>1-800-ChatGPT phone calls are documented for US and Canadian numbers, not UK numbers. WhatsApp access depends on country code; UK eligibility was Not confirmed.</p></div>
+  <div class="card"><h3>Features change</h3><p>Limits depend on plan, model, workspace settings, device, and rollout. Custom GPT creation is no longer available on personal accounts; Sora has ended.</p></div>
+ </div>
+ <p class="small">UK note: ChatGPT web and official mobile/desktop apps are available as normal product access. Specific experimental phone and messaging routes have separate regional rules. Always check the live Help Centre for your exact account.</p>
+</section>
+
+<section id="sources">
+ <h2>8. Sources</h2>
+ <p class="lead">Official OpenAI pages checked on 27 December 2026. Prices and feature access can change after this date.</p>
+ <ol class="source-list">
+  <li><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">ChatGPT plans and pricing</a></li>
+  <li><a href="https://platform.openai.com/pricing" target="_blank" rel="noopener">OpenAI API pricing</a></li>
+  <li><a href="https://platform.openai.com/overview" target="_blank" rel="noopener">OpenAI Platform and model overview</a></li>
+  <li><a href="https://help.openai.com/en/articles/11989085-what-is-chatgpt-go" target="_blank" rel="noopener">What is ChatGPT Go?</a></li>
+  <li><a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener">ChatGPT Pro tiers</a></li>
+  <li><a href="https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business" target="_blank" rel="noopener">Business seats and billing</a></li>
+  <li><a href="https://help.openai.com/en/articles/20001274-chatgpt-voice" target="_blank" rel="noopener">ChatGPT Voice</a></li>
+  <li><a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt" target="_blank" rel="noopener">Images in ChatGPT</a></li>
+  <li><a href="https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" target="_blank" rel="noopener">Uploading files, audio and videos</a></li>
+  <li><a href="https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt" target="_blank" rel="noopener">Data analysis with ChatGPT</a></li>
+  <li><a href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt" target="_blank" rel="noopener">Agentic tools in ChatGPT</a></li>
+  <li><a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a></li>
+  <li><a href="https://developers.openai.com/api/docs/guides/agents" target="_blank" rel="noopener">Agents API, SDK and Responses API</a></li>
+  <li><a href="https://developers.openai.com/api/docs/guides/agents-api/overview" target="_blank" rel="noopener">Agents API overview</a></li>
+  <li><a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt" target="_blank" rel="noopener">Apps and integrations in ChatGPT</a></li>
+  <li><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled Tasks</a></li>
+  <li><a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot" target="_blank" rel="noopener">Dots</a></li>
+  <li><a href="https://help.openai.com/en/articles/10193193-1-800-chatgpt-calling-and-messaging-chatgpt-with-your-phone" target="_blank" rel="noopener">1-800-ChatGPT phone and messaging</a></li>
+  <li><a href="https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation" target="_blank" rel="noopener">Sora discontinuation</a></li>
+  <li><a href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts" target="_blank" rel="noopener">Creating and editing GPTs</a></li>
+  <li><a href="https://chatgpt.com/download/" target="_blank" rel="noopener">Official ChatGPT downloads</a></li>
+ </ol>
+</section>
+</main>
+<footer><div class="wrap">Prepared as a practical research guide. Checked 27 December 2026. “Not confirmed” means the official pages reviewed did not establish the detail. Always re-check live pricing and availability before purchasing or launching a product.</div></footer>
+<script>
+const jobs={
+ research:{title:"ChatGPT → Deep research",body:"It searches across sources and prepares a longer report with citations. Use it for questions that need careful research.",prompt:"Research the UK market for online maths tutoring. Use official sources first. Compare prices, demand, and risks. Cite every important claim."},
+ write:{title:"ChatGPT → Chat",body:"Use ChatGPT to draft, rewrite, explain, and format emails, reports, lesson plans, and documents. Upload reference files when needed.",prompt:"Write a clear one-page project proposal for an online maths tutoring service. Use simple English, headings, a realistic budget section, and mark unknown facts as [to confirm]."},
+ talk:{title:"ChatGPT app → Voice",body:"Open the ChatGPT app and tap the Voice control. Speak naturally, interrupt, and ask follow-up questions. Camera and screen sharing depend on plan and rollout.",prompt:"Explain how a UK sole trader can register and keep simple business records. Speak slowly and explain any difficult words."},
+ image:{title:"ChatGPT → Images",body:"Open Images or ask in chat. Describe the picture, style, layout, and any text. You can also upload an image and request edits.",prompt:"Create a friendly 3D cartoon illustration of a teacher helping two children solve a maths puzzle. Bright classroom, warm lighting, no words in the image."},
+ data:{title:"ChatGPT → Upload file / Data analysis",body:"Upload an Excel or CSV file. Ask for checks, calculations, charts, and a plain-English explanation. Verify key totals.",prompt:"Analyse this spreadsheet. Check missing values and duplicates, calculate monthly totals, show the top five categories, and create a clear chart."},
+ code:{title:"ChatGPT desktop → Codex",body:"Use Codex for code tasks. Give it a clear goal, repository context, requirements, and tests. Review its changes before merging.",prompt:"Build a responsive tutoring booking website. First inspect the project. Propose a small implementation plan, then build the first working version and add tests."},
+ automate:{title:"ChatGPT → Scheduled Tasks or Dots",body:"Use Scheduled Tasks for recurring reminders or supported monitoring. Use Dots for longer projects that need ongoing work and connected apps.",prompt:"Every Monday at 8 am, remind me to review this week's tutoring enquiries and prepare my lesson materials."},
+ connect:{title:"ChatGPT → Apps / Plugins",body:"Open the app or plugin directory, connect the service you need, review its permissions, and ask ChatGPT to search or take an approved action.",prompt:"Search my connected Google Drive for the latest tutoring business plan. Summarise the main goals and list any tasks that are still open."}
+};
+document.querySelectorAll(".job").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".job").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const j=jobs[button.dataset.job],panel=document.getElementById("job-detail");
+ panel.innerHTML='<span class="tag">OPEN THIS</span><h3>'+j.title+'</h3><p>'+j.body+'</p><div class="prompt"><strong>Example prompt:</strong> '+j.prompt+'</div>';
+}));
+</script>
+</body>
+</html>

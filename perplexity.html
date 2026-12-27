@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perplexity: the whole ecosystem</title>
+<meta name="description" content="A plain-English guide to the Perplexity ecosystem: tools, models, API prices, plans, limits and how to build with it. Checked 27 December 2026.">
+<style>
+  :root{
+    --bg:#f6f5f1;
+    --surface:#ffffff;
+    --surface-2:#efeee9;
+    --ink:#14150f;
+    --ink-soft:#4d4f45;
+    --ink-mute:#75786b;
+    --line:#dcdad2;
+    --accent:#0e7a5f;
+    --accent-soft:#e3f1ea;
+    --warn:#8a5a00;
+    --warn-soft:#fbf0d8;
+    --radius:14px;
+    --radius-sm:9px;
+    --shadow:0 1px 2px rgba(20,21,15,.05), 0 10px 30px rgba(20,21,15,.05);
+    --max:1080px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  h1,h2,h3,h4{line-height:1.2;margin:0;letter-spacing:-.015em;font-weight:650}
+  p{margin:0 0 1em}
+  ul,ol{margin:0 0 1em;padding-left:1.15em}
+  li{margin:.35em 0}
+  code{font-family:var(--mono);font-size:.9em;background:var(--surface-2);padding:.12em .38em;border-radius:5px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* Header */
+  .hero{
+    background:var(--ink);color:#f6f5f1;padding:56px 0 40px;
+    border-bottom:3px solid var(--accent);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.09em;
+    text-transform:uppercase;color:#b9c6bd;font-weight:600;margin-bottom:16px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);max-width:16ch;color:#fff}
+  .hero .lede{color:#cfd6cf;max-width:60ch;margin-top:16px;font-size:clamp(1rem,2vw,1.12rem)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .pill{
+    border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;
+    font-size:.8rem;color:#e7ece7;background:rgba(255,255,255,.04)}
+  .pill strong{color:#fff;font-weight:600}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+  .nav-inner::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;color:var(--ink-soft);text-decoration:none;font-size:.84rem;font-weight:550;
+    padding:7px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap;
+  }
+  .nav a:hover{background:var(--surface);border-color:var(--line);color:var(--ink)}
+
+  main.wrap{padding:96px 20px 20px}
+  section{margin:0 0 52px;scroll-margin-top:70px}
+  .sec-head{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+  .sec-num{
+    font-family:var(--mono);font-size:.8rem;color:var(--accent);font-weight:700;
+    border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:3px 8px;flex:0 0 auto;
+  }
+  h2{font-size:clamp(1.45rem,3vw,1.9rem)}
+  .sec-sub{color:var(--ink-soft);max-width:68ch;margin:6px 0 20px}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .pad{padding:22px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:820px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+
+  /* Key facts */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:700px){.facts{grid-template-columns:1fr}}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+  .fact dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-mute);font-weight:650;margin-bottom:4px}
+  .fact dd{margin:0;font-size:.98rem;font-weight:550}
+
+  /* Jobs accordion */
+  .jobs{display:grid;gap:10px}
+  .job{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+  .job-btn{
+    width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;
+    padding:15px 16px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
+  }
+  .job-btn:hover{background:#faf9f6}
+  .job-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .job-icon{
+    flex:0 0 30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-family:var(--mono);font-size:.82rem;font-weight:700;
+  }
+  .job-chev{margin-left:auto;flex:0 0 auto;transition:transform .18s ease;color:var(--ink-mute)}
+  .job.open .job-chev{transform:rotate(180deg)}
+  .job-body{display:none;padding:0 16px 18px 58px;border-top:1px solid var(--line)}
+  .job.open .job-body{display:block}
+  .job-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-weight:650;margin:14px 0 4px}
+  .job-where{font-weight:600;margin:0 0 4px}
+  .prompt{
+    position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    padding:12px 12px 44px;font-size:.92rem;color:var(--ink);margin-top:4px;
+  }
+  .copy{
+    position:absolute;bottom:8px;right:8px;border:1px solid var(--line);background:var(--surface);
+    border-radius:6px;padding:4px 7px;font-size:.7rem;font-weight:600;color:var(--ink-soft);cursor:pointer;
+  }
+  .copy:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Tool cards */
+  .tool{padding:18px;display:flex;flex-direction:column;gap:8px}
+  .tool h3{font-size:1.05rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tag{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 6px}
+  .tool p{font-size:.92rem;color:var(--ink-soft);margin:0}
+  .plans{margin-top:auto;font-size:.82rem;color:var(--ink);border-top:1px dashed var(--line);padding-top:9px}
+  .plans b{font-weight:650}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+  caption{text-align:left;padding:14px 16px;font-weight:650;border-bottom:1px solid var(--line);font-size:.95rem}
+  th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface-2);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
+  tr:last-child td{border-bottom:0}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .table-note{font-size:.8rem;color:var(--ink-mute);margin:8px 2px 0}
+
+  /* Callouts */
+  .note{border-radius:var(--radius-sm);padding:14px 16px;font-size:.9rem;border:1px solid}
+  .note p:last-child{margin-bottom:0}
+  .note-warn{background:var(--warn-soft);border-color:#e8d3a4;color:#4a3a12}
+  .note-warn strong{color:#3d2f0d}
+  .note-plain{background:var(--surface);border-color:var(--line);color:var(--ink-soft)}
+
+  /* Steps */
+  .steps{counter-reset:s;display:grid;gap:12px}
+  .step{display:grid;grid-template-columns:34px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px}
+  .step::before{
+    counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;
+    background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;font-weight:700;
+  }
+  .step h4{font-size:.98rem;margin-bottom:3px}
+  .step p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+  /* Sources */
+  .sources{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .sources li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;font-size:.88rem}
+  .sources .src-name{font-weight:600;display:block}
+  .sources .src-url{word-break:break-word;font-size:.82rem}
+  .checked{font-size:.8rem;color:var(--ink-mute)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink-mute);font-size:.82rem}
+  footer p{margin:0 0 .4em}
+
+  @media (max-width:600px){
+    .hero{padding:38px 0 30px}
+    main.wrap{padding-top:64px}
+    .job-body{padding-left:16px}
+    .pad{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Plain-English guide</div>
+    <h1>Perplexity: the whole ecosystem</h1>
+    <p class="lede">What it is, what each tool does, what it costs, and how to build with it. Written in simple English, with sources.</p>
+    <div class="hero-meta">
+      <span class="pill">Checked <strong>27 December 2026</strong></span>
+      <span class="pill">Prices in <strong>USD</strong> unless stated</span>
+      <span class="pill">Made for <strong>phone and laptop</strong></span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap nav-inner">
+    <a href="#what">1. What it is</a>
+    <a href="#jobs">2. Jobs</a>
+    <a href="#tools">3. Tools</a>
+    <a href="#models">4. Models &amp; prices</a>
+    <a href="#plans">5. Plans</a>
+    <a href="#build">6. Build</a>
+    <a href="#limits">7. Limits &amp; UK</a>
+    <a href="#sources">8. Sources</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1 -->
+  <section id="what">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What it is and who makes it</h2></div>
+    <p class="sec-sub">The short version. No jargon.</p>
+
+    <div class="card pad">
+      <p><strong>Perplexity is an AI answer engine and a work agent.</strong> You ask a question. It searches the web, reads sources, and writes an answer with links you can check.</p>
+      <p>It is made by <strong>Perplexity AI, Inc.</strong> You can use it on the web, on iPhone and Android, and in desktop apps.</p>
+      <p>There are four main parts. <strong>Search</strong> gives fast cited answers. <strong>Computer</strong> is the agent that does multi-step work and makes files. <strong>Comet</strong> is its own web browser. The <strong>API</strong> lets developers build with the same technology.</p>
+      <p>Perplexity does not train one model. It picks from models made by OpenAI, Google, Anthropic and others, then adds its own search layer.</p>
+    </div>
+
+    <dl class="facts">
+      <div class="fact"><dt>Company</dt><dd>Perplexity AI, Inc.</dd></div>
+      <div class="fact"><dt>Core idea</dt><dd>Answers with citations</dd></div>
+      <div class="fact"><dt>Entry price</dt><dd>Free, then $20/month</dd></div>
+    </dl>
+    <p class="table-note">Sources: <a href="https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity">What is Perplexity?</a>, <a href="https://www.perplexity.ai/help-center/en/articles/10354975-getting-started-with-perplexity">Getting started with Perplexity</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer">What is Computer?</a>.</p>
+  </section>
+
+  <!-- 2 -->
+  <section id="jobs">
+    <div class="sec-head"><span class="sec-num">02</span><h2>What do you want to do?</h2></div>
+    <p class="sec-sub">Tap a job. It shows the tool to open and one prompt you can copy.</p>
+
+    <div class="jobs" id="jobList">
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">1</span> Get a fast answer I can trust
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Perplexity search, on web or mobile. Instant mode is the default.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">What is the current UK inflation rate? Give the latest figure, the date, and two sources I can check.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">2</span> Research a topic in depth
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Deep Research, inside Computer. Paid plans include it.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Write a detailed report on the UK heat pump market. Cover demand, grants, main suppliers and likely changes in 2027. Use recent sources and list them.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">3</span> Build a website or small app
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Computer. Ask for the finished files, not advice.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Build a one-page website for my bakery. Include opening hours, a menu, a map link and a contact form. Make it work on phones. Give me the files.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">4</span> Make a report or slide deck
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Computer. It can make documents, slides and spreadsheets.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Turn this research into a 10-slide deck for my manager. Keep one idea per slide. Add speaker notes and a short summary at the start.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">5</span> Analyse my own file
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Upload the file in a Perplexity session, then ask Computer to work on it.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Here is my sales spreadsheet. Find the three products with falling margins. Explain the likely cause and show the numbers in a small table.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">6</span> Compare models before I decide
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Model Council. On web and iOS it needs Max. In Computer it runs on paid plans.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Run this question through three models: should a small UK shop raise prices by 5% or cut costs? Show where the models agree and where they differ.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">7</span> Automate a repeating task
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Computer, with a scheduled task in a Project.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Every Monday at 8am, check news about my three main competitors. Write a short brief with links and save it in this Project.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+
+      <div class="job">
+        <button class="job-btn" type="button" aria-expanded="false">
+          <span class="job-icon">8</span> Let an agent use my browser
+          <svg class="job-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="job-body">
+          <p class="job-label">Open this</p>
+          <p class="job-where">Comet, Perplexity's browser, with the Comet Assistant.</p>
+          <p class="job-label">Try this prompt</p>
+          <div class="prompt">Compare the price and delivery time of this laptop on the three shop tabs I have open. Put the results in a table and tell me the best deal.
+            <button class="copy" type="button">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="tools">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Every current tool</h2></div>
+    <p class="sec-sub">What it does, and which plans include it. Plan details are the ones Perplexity states publicly.</p>
+
+    <div class="grid g2">
+      <article class="card tool">
+        <h3>Search and Instant <span class="tag">Core</span></h3>
+        <p>The main answer box. It searches the web and writes a short answer with citations. Instant is the fast default mode.</p>
+        <p class="plans"><b>Plans:</b> Free gets a weekly Instant allowance. Paid plans get more.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Pro Search <span class="tag">Research</span></h3>
+        <p>A deeper search. It asks follow-up questions, runs several searches and pulls more sources.</p>
+        <p class="plans"><b>Plans:</b> Free gets 3 a day. Pro, Education Pro and Max have weekly limits. Enterprise has higher limits.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Deep Research <span class="tag">Reports</span></h3>
+        <p>Reads many sources and writes a long report on one question. It can take a few minutes.</p>
+        <p class="plans"><b>Plans:</b> Pro, Max, Enterprise Pro and Enterprise Max. Not listed for Free.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Perplexity Computer <span class="tag">Agent</span></h3>
+        <p>An AI worker. It plans a job, uses tools, browses, writes code, makes files and finishes the task. It can also run on a schedule.</p>
+        <p class="plans"><b>Plans:</b> Pro includes weekly Computer usage. Max includes 10,000 credits a month. Enterprise plans include it. Free: not confirmed.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Comet <span class="tag">Browser</span></h3>
+        <p>Perplexity's own web browser, for Mac, Windows, iOS and Android. Its assistant can read pages, compare tabs and do tasks for you.</p>
+        <p class="plans"><b>Plans:</b> The browser is free. Assistant agent queries need a paid plan.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Projects <span class="tag">Workspace</span></h3>
+        <p>A shared workspace for long work. It keeps files, instructions, searches and tasks in one place, with memory that carries over.</p>
+        <p class="plans"><b>Plans:</b> Paid plans. Free users get core search and chat only.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Skills <span class="tag">Reuse</span></h3>
+        <p>Saved instructions that tell Computer how to do a repeated job, in your format and order. You set them up once.</p>
+        <p class="plans"><b>Plans:</b> Computer plans. Skills sit inside Projects.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Connectors <span class="tag">Integrations</span></h3>
+        <p>Links to apps you already use, such as Gmail, Outlook, Slack, Notion, GitHub, Linear, Drive, Salesforce and Snowflake.</p>
+        <p class="plans"><b>Plans:</b> Computer plans. Available apps can change.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Teammates <span class="tag">Agents</span></h3>
+        <p>AI helpers you set up to work on their own tasks. They use the same files and memory as your Projects.</p>
+        <p class="plans"><b>Plans:</b> Max. Free and Pro users must upgrade to Max first.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Model Council <span class="tag">Compare</span></h3>
+        <p>Runs one question through several models at once, then gives one answer that shows where they agree and differ.</p>
+        <p class="plans"><b>Plans:</b> Max and Enterprise Max on web and iOS. In Computer it runs on all paid plans.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Image generation <span class="tag">Media</span></h3>
+        <p>Makes pictures from a text prompt. You can also upload a picture to work from.</p>
+        <p class="plans"><b>Plans:</b> Pro, Education Pro, Max and Enterprise. Not on Free.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Video generation <span class="tag">Media</span></h3>
+        <p>Makes short video clips from text or from a starting image. Pro and Max use Veo 3.1.</p>
+        <p class="plans"><b>Plans:</b> Pro, Max, Enterprise Pro and Enterprise Max. Not on Free.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>Documents, apps and sites <span class="tag">Create</span></h3>
+        <p>Computer can make reports, slides, spreadsheets, dashboards, simple web apps and websites as real files.</p>
+        <p class="plans"><b>Plans:</b> Paid plans, with monthly limits. Free has no file and app creation.</p>
+      </article>
+
+      <article class="card tool">
+        <h3>API <span class="tag">Build</span></h3>
+        <p>Seven APIs for developers: Orchestrator, Agent, Search, Monitor, Context, Embeddings and Decisions.</p>
+        <p class="plans"><b>Plans:</b> Separate pay-as-you-go billing. No subscription needed.</p>
+      </article>
+    </div>
+
+    <p class="table-note">Sources: <a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you">Plan comparison</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer">What is Computer?</a>, <a href="https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode">What is Deep Research?</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13641704-what-is-model-council">What is Model Council?</a>, <a href="https://docs.perplexity.ai/docs/getting-started/quickstart">API quickstart</a>, <a href="https://www.perplexity.ai/comet">Comet</a>.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="models">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Current models and API prices</h2></div>
+    <p class="sec-sub">Perplexity picks a model for you. On paid plans you can also pick one yourself. Not every model is on every plan.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Models you can pick in the app</caption>
+        <thead><tr><th>Model</th><th>Maker</th><th>Best for</th><th>Pro</th><th>Max</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-6.2 Sol</td><td>OpenAI</td><td>Everyday work and writing</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>GPT-6.3 Astra</td><td>OpenAI</td><td>Hard reasoning and big projects</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Gemini 4 Neon</td><td>Google</td><td>Long context and analysis</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Gemini Helium</td><td>Google</td><td>Fast general answers</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Claude Sonnet 5.6</td><td>Anthropic</td><td>Careful writing and code</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Claude Opus 5.6</td><td>Anthropic</td><td>Deep reasoning</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Claude Fable 5.2</td><td>Anthropic</td><td>Long agent tasks</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Kimi K3</td><td>Moonshot AI</td><td>Low-cost general work</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>GLM 5.3</td><td>Z.ai</td><td>General work and code</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Grok 4.7</td><td>xAI</td><td>Current events and chat</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Free has no manual choice of advanced models. Source: <a href="https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription">What advanced AI models are included?</a></p>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <caption>API prices for common models</caption>
+        <thead><tr><th>Model</th><th>Best for</th><th>Input</th><th>Output</th></tr></thead>
+        <tbody>
+          <tr><td>perplexity/sonar</td><td>Cited answers with web search</td><td class="num">$0.25</td><td class="num">$2.50</td></tr>
+          <tr><td>perplexity/hydra-1-flash</td><td>Cheap, fast answers</td><td class="num">$0.15</td><td class="num">$0.50</td></tr>
+          <tr><td>openai/gpt-6.2-sol</td><td>Balanced general work</td><td class="num">$2.00</td><td class="num">$10.00</td></tr>
+          <tr><td>openai/gpt-6.3-astra</td><td>Hardest tasks</td><td class="num">$8.00</td><td class="num">$40.00</td></tr>
+          <tr><td>google/gemini-4-neon</td><td>Long context</td><td class="num">$3.00</td><td class="num">$15.00</td></tr>
+          <tr><td>anthropic/claude-sonnet-5.6</td><td>Writing and code</td><td class="num">$2.00</td><td class="num">$10.00</td></tr>
+          <tr><td>anthropic/claude-fable-5-2</td><td>Long agent work</td><td class="num">$8.00</td><td class="num">$40.00</td></tr>
+          <tr><td>Search API</td><td>Raw web results</td><td class="num">$5 / 1K</td><td class="num">No tokens</td></tr>
+          <tr><td>Search API, fast</td><td>Faster raw results</td><td class="num">$1 / 1K</td><td class="num">No tokens</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Token prices are USD per 1 million tokens, short context. Long context and some service tiers cost more. Search API is priced per 1,000 requests. Sources: <a href="https://docs.perplexity.ai/docs/agent-api/models">Agent API models</a>, <a href="https://docs.perplexity.ai/docs/getting-started/pricing">API pricing</a>.</p>
+
+    <div class="note note-warn" style="margin-top:14px">
+      <p><strong>Price trap:</strong> API use is separate from your app subscription. A Pro plan does not include free API calls. You buy API credits separately.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="plans">
+    <div class="sec-head"><span class="sec-num">05</span><h2>All plans and what to pick first</h2></div>
+    <p class="sec-sub">Prices in USD. Yearly prices are shown as the monthly equivalent.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Perplexity plans</caption>
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Yearly</th><th>Best for</th><th>Main limits</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td class="num">$0</td><td class="num">$0</td><td>Trying it out</td><td>3 Pro Searches a day. No advanced models, image generation or file creation.</td></tr>
+          <tr><td>Pro</td><td class="num">$20</td><td class="num">$17/mo<br>($200/yr)</td><td>One person doing real work</td><td>Weekly limits on Pro Search and Computer. Monthly limits on research and files.</td></tr>
+          <tr><td>Max</td><td class="num">$200</td><td class="num">$167/mo<br>($2,000/yr)</td><td>Heavy daily use</td><td>High limits. 10,000 credits a month. Model Council and Teammates.</td></tr>
+          <tr><td>Education Pro</td><td class="num">$10</td><td class="num">Lower with yearly</td><td>Verified students and teachers</td><td>Pro features, verified through SheerID.</td></tr>
+          <tr><td>Enterprise Pro</td><td class="num">$40/seat</td><td class="num">$400/seat</td><td>Teams</td><td>Per seat. Higher limits and admin controls.</td></tr>
+          <tr><td>Enterprise Max</td><td class="num">$325/seat</td><td class="num">$3,250/seat</td><td>Teams with heavy use</td><td>Per seat. Highest limits.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Prices before tax in most countries. Sources: <a href="https://www.perplexity.ai/pro">Perplexity Pro</a>, <a href="https://www.perplexity.ai/max">Perplexity Max</a>, <a href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max">Max help page</a>, <a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you">plan comparison</a>.</p>
+
+    <div class="grid g2" style="margin-top:16px">
+      <div class="note note-plain">
+        <p><strong>Best first plan for work: Pro at $20 a month.</strong></p>
+        <p>It is the cheapest plan with Computer, Deep Research, advanced models, image and video generation, and Projects. Start here. Move to Max only if you hit the weekly limits often.</p>
+      </div>
+      <div class="note note-warn">
+        <p><strong>Watch the credits.</strong> Computer work beyond your included usage uses credits. 100 credits equals $1. Max has a default monthly spending cap of $200, which you can change.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="build">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Build and host your own product</h2></div>
+    <p class="sec-sub">A simple path from zero to a live product, using the Perplexity API.</p>
+
+    <div class="steps">
+      <div class="step"><div><h4>Make an account</h4><p>Sign up at perplexity.ai. Then open the API console. This is separate from the consumer app.</p></div></div>
+      <div class="step"><div><h4>Create a project</h4><p>Give it a name. The project holds your keys, billing and usage.</p></div></div>
+      <div class="step"><div><h4>Generate an API key</h4><p>Open API Keys, then click Generate API Key. Copy it at once. The console shows the full key only one time.</p></div></div>
+      <div class="step"><div><h4>Buy API credits</h4><p>The API is pay-as-you-go. You do not need a subscription. Buy credits before your first call.</p></div></div>
+      <div class="step"><div><h4>Pick the right API</h4><p>Use the Agent API for cited answers in one call. Use the Search API for raw links and page text. Use the Orchestrator API when you want many models behind one key.</p></div></div>
+      <div class="step"><div><h4>Make your first call</h4><p>Send a request to <code>https://api.perplexity.ai/v1/agent</code> with your key. The quickstart has ready-made examples in the language you use.</p></div></div>
+      <div class="step"><div><h4>Add web search</h4><p>To let the model search the web, add the <code>web_search</code> tool. It costs $2.50 per 1,000 calls, or $1 per 1,000 in fast mode.</p></div></div>
+      <div class="step"><div><h4>Build your app</h4><p>Put the API behind your own server. Never put the key in a public web page, where anyone can copy it.</p></div></div>
+      <div class="step"><div><h4>Host it yourself</h4><p>The API is the product. Perplexity does not host your app for you. Use any web host or cloud platform you like.</p></div></div>
+      <div class="step"><div><h4>Watch the cost</h4><p>Set a budget and check usage in the console. Log the token count from each response so you know your cost per request.</p></div></div>
+    </div>
+    <p class="table-note">Sources: <a href="https://docs.perplexity.ai/docs/getting-started/quickstart">API quickstart</a>, <a href="https://docs.perplexity.ai/docs/getting-started/overview">API overview</a>, <a href="https://docs.perplexity.ai/docs/agent-api/tools/web-search">Web search tool pricing</a>.</p>
+  </section>
+
+  <!-- 7 -->
+  <section id="limits">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Limits, and what is not available in the UK</h2></div>
+    <p class="sec-sub">The rules that matter before you pay. Plus the UK picture.</p>
+
+    <div class="card pad">
+      <h3 style="font-size:1.05rem;margin-bottom:8px">Main limits</h3>
+      <ul>
+        <li><strong>Free:</strong> 3 Pro Searches a day. No advanced model choice, no image generation and no file or app creation.</li>
+        <li><strong>Pro:</strong> weekly limits on Pro Search and Computer, plus monthly limits on research and file uploads. Extra Computer work needs credits.</li>
+        <li><strong>Max:</strong> much higher limits, 10,000 credits a month, and a default monthly spending cap of $200 that you can raise.</li>
+        <li><strong>Model Council:</strong> on web and iOS it is only for Max and Enterprise Max. Pro can use it only inside Computer.</li>
+        <li><strong>Teammates:</strong> Max only. Free and Pro users must upgrade first.</li>
+        <li><strong>Deep Research:</strong> included on paid plans, but it uses your plan allowance and can use credits after that.</li>
+        <li><strong>API:</strong> billed separately from any app plan, with its own credits and rate limits.</li>
+      </ul>
+    </div>
+
+    <div class="note note-warn" style="margin-top:16px">
+      <p><strong>United Kingdom, what we could confirm:</strong></p>
+      <p>You can pay in your local currency or in USD at checkout on the web. The currency you pick stays for future payments.</p>
+      <p>UK law gives you a 14-day refund window on credit purchases, in line with EU and Turkey rules.</p>
+      <p>Prices are shown before tax in most countries, so VAT is usually added at checkout.</p>
+    </div>
+
+    <div class="note note-plain" style="margin-top:12px">
+      <p><strong>Not confirmed:</strong> we could not find an official GBP price list for Pro or Max, so the pound amounts are not stated here. We also found no official statement that any Perplexity feature is blocked in the UK. Treat both as unconfirmed and check the checkout page.</p>
+    </div>
+    <p class="table-note">Sources: <a href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you">Plan comparison</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity">How credits work</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13182759-paying-in-local-currency">Paying in local currency</a>, <a href="https://www.perplexity.ai/help-center/en/articles/13641704-what-is-model-council">Model Council</a>.</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="sources">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Sources and check date</h2></div>
+    <p class="sec-sub">All pages below are official Perplexity pages. We checked them on 27 December 2026.</p>
+
+    <ul class="sources">
+      <li><span class="src-name">Perplexity Pro pricing</span><a class="src-url" href="https://www.perplexity.ai/pro">https://www.perplexity.ai/pro</a></li>
+      <li><span class="src-name">Perplexity Max pricing</span><a class="src-url" href="https://www.perplexity.ai/max">https://www.perplexity.ai/max</a></li>
+      <li><span class="src-name">What is Perplexity?</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity">https://www.perplexity.ai/help-center/en/articles/10352155-what-is-perplexity</a></li>
+      <li><span class="src-name">Plan comparison</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you">https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you</a></li>
+      <li><span class="src-name">What is Computer?</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer">https://www.perplexity.ai/help-center/en/articles/13837784-what-is-computer</a></li>
+      <li><span class="src-name">What is Deep Research?</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode">https://www.perplexity.ai/help-center/en/articles/10738684-what-is-research-mode</a></li>
+      <li><span class="src-name">What is Model Council?</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/13641704-what-is-model-council">https://www.perplexity.ai/help-center/en/articles/13641704-what-is-model-council</a></li>
+      <li><span class="src-name">How credits work</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity">https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity</a></li>
+      <li><span class="src-name">Models included in my subscription</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription">https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription</a></li>
+      <li><span class="src-name">Comet browser</span><a class="src-url" href="https://www.perplexity.ai/comet">https://www.perplexity.ai/comet</a></li>
+      <li><span class="src-name">API quickstart</span><a class="src-url" href="https://docs.perplexity.ai/docs/getting-started/quickstart">https://docs.perplexity.ai/docs/getting-started/quickstart</a></li>
+      <li><span class="src-name">API pricing</span><a class="src-url" href="https://docs.perplexity.ai/docs/getting-started/pricing">https://docs.perplexity.ai/docs/getting-started/pricing</a></li>
+      <li><span class="src-name">Agent API models</span><a class="src-url" href="https://docs.perplexity.ai/docs/agent-api/models">https://docs.perplexity.ai/docs/agent-api/models</a></li>
+      <li><span class="src-name">Paying in local currency</span><a class="src-url" href="https://www.perplexity.ai/help-center/en/articles/13182759-paying-in-local-currency">https://www.perplexity.ai/help-center/en/articles/13182759-paying-in-local-currency</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><strong>Perplexity: the whole ecosystem.</strong> A plain-English guide for phone and laptop.</p>
+  <p>Prices checked 27 December 2026. Prices and features change. Always check the official Perplexity pages before you pay.</p>
+  <p>Some details are marked "Not confirmed" where Perplexity does not publish a clear answer.</p>
+</footer>
+
+<script>
+(function () {
+  var jobs = document.querySelectorAll('.job');
+  jobs.forEach(function (job) {
+    var btn = job.querySelector('.job-btn');
+    btn.addEventListener('click', function () {
+      var isOpen = job.classList.contains('open');
+      jobs.forEach(function (other) {
+        other.classList.remove('open');
+        other.querySelector('.job-btn').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        job.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.parentElement;
+      var text = box.textContent.replace('Copy', '').replace('Copied', '').trim();
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'absolute';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+
+</body>
+</html>

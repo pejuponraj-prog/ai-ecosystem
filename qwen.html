@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qwen AI Ecosystem Research</title>
+    <style>
+        :root {
+            --primary: #0052cc;
+            --primary-hover: #003d99;
+            --bg: #f8f9fa;
+            --text: #172b4d;
+            --card-bg: #ffffff;
+            --border: #dfe1e6;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3 {
+            color: var(--primary);
+            margin-top: 1.5em;
+        }
+        h1 { margin-top: 0; font-size: 1.8rem; }
+        h2 { font-size: 1.4rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+        p, li { font-size: 1rem; margin-bottom: 0.8em; }
+        ul { padding-left: 20px; }
+        
+        .btn-download {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+        .btn-download:hover { background-color: var(--primary-hover); }
+
+        .job-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+        .job-list li {
+            background: var(--bg);
+            padding: 12px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: background 0.2s;
+        }
+        .job-list li:hover { background: #e6effc; border-color: var(--primary); }
+        
+        .job-detail {
+            display: none;
+            background: #e6effc;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        .job-detail strong { color: var(--primary); }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .eco-card {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+        .eco-card h3 { margin-top: 0; font-size: 1.1rem; }
+        .eco-card ul { padding-left: 18px; margin-bottom: 0; }
+        .eco-card li { margin-bottom: 0.5em; font-size: 0.95rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        th { background-color: var(--bg); font-weight: 600; }
+        
+        .highlight { background-color: #fff3cd; padding: 2px 4px; border-radius: 3px; }
+        .source-link { word-break: break-all; color: var(--primary); }
+
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            h1 { font-size: 1.5rem; }
+            .job-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="btn-download" onclick="downloadHTML()">Download this Page as HTML</button>
+
+    <h1>Qwen AI Ecosystem Research</h1>
+
+    <section id="intro">
+        <h2>1. Introduction</h2>
+        <p>Qwen (also known as Tongyi Qianwen) is a family of large language models (LLMs) and multimodal AI tools. It is developed and maintained by Alibaba Cloud. It is designed for tasks like chat, coding, image generation, and autonomous agent workflows.</p>
+    </section>
+
+    <section id="jobs">
+        <h2>2. What do you want to do?</h2>
+        <p>Click a job below to see the right tool, what it does, and an example prompt.</p>
+        <ul class="job-list">
+            <li onclick="showJob(1)">Write a blog post</li>
+            <li onclick="showJob(2)">Analyze a PDF report</li>
+            <li onclick="showJob(3)">Create a logo concept</li>
+            <li onclick="showJob(4)">Build a landing page</li>
+            <li onclick="showJob(5)">Fix a code bug</li>
+            <li onclick="showJob(6)">Research market trends</li>
+            <li onclick="showJob(7)">Translate a meeting recording</li>
+            <li onclick="showJob(8)">Automate data entry</li>
+        </ul>
+
+        <div id="job-1" class="job-detail">
+            <strong>Tool:</strong> Qwen Chat<br>
+            <strong>What it does:</strong> Generates long-form, structured text based on your instructions.<br>
+            <strong>Example prompt:</strong> "Write a 500-word blog post about sustainable energy for small businesses."
+        </div>
+        <div id="job-2" class="job-detail">
+            <strong>Tool:</strong> Qwen Chat (Document Upload)<br>
+            <strong>What it does:</strong> Reads uploaded files (PDF, Word, text) and extracts key information.<br>
+            <strong>Example prompt:</strong> "Summarize the top 3 financial risks mentioned in this uploaded PDF."
+        </div>
+        <div id="job-3" class="job-detail">
+            <strong>Tool:</strong> Qwen Image<br>
+            <strong>What it does:</strong> Generates or edits images from text descriptions.<br>
+            <strong>Example prompt:</strong> "Create a minimalist, modern logo for a coffee shop named 'Bean There'."
+        </div>
+        <div id="job-4" class="job-detail">
+            <strong>Tool:</strong> Web Dev<br>
+            <strong>What it does:</strong> Creates ready-to-use, responsive webpages from natural language prompts.<br>
+            <strong>Example prompt:</strong> "Build a landing page for a dog walking service with a hero section and contact form."
+        </div>
+        <div id="job-5" class="job-detail">
+            <strong>Tool:</strong> Qwen Code<br>
+            <strong>What it does:</strong> Acts as an AI pair programmer inside your terminal or IDE.<br>
+            <strong>Example prompt:</strong> "Explain why this Python function throws a TypeError and provide the fixed code."
+        </div>
+        <div id="job-6" class="job-detail">
+            <strong>Tool:</strong> Deep Research<br>
+            <strong>What it does:</strong> Performs multi-step web searches and writes comprehensive analytical reports.<br>
+            <strong>Example prompt:</strong> "Research the top 3 AI trends in UK healthcare for 2026 and cite sources."
+        </div>
+        <div id="job-7" class="job-detail">
+            <strong>Tool:</strong> Qwen LiveTranslate / Qwen-ASR<br>
+            <strong>What it does:</strong> Transcribes spoken audio and translates it into text in real time.<br>
+            <strong>Example prompt:</strong> "Transcribe this uploaded audio file and translate the output to Spanish."
+        </div>
+        <div id="job-8" class="job-detail">
+            <strong>Tool:</strong> Qwen API + Function Calling<br>
+            <strong>What it does:</strong> Connects the AI to external software tools to automate workflows.<br>
+            <strong>Example prompt:</strong> (Via API) "Extract all names and emails from this text and format as a JSON array."
+        </div>
+    </section>
+
+    <section id="ecosystem">
+        <h2>3. The Whole Ecosystem</h2>
+        <div class="ecosystem-grid">
+            <div class="eco-card">
+                <h3>Talk</h3>
+                <ul>
+                    <li><strong>Qwen Chat:</strong> Text and voice chat interface. (Free, Plus, Pro)</li>
+                    <li><strong>Qwen LiveTranslate:</strong> Real-time audio translation. (Plus, Pro)</li>
+                </ul>
+            </div>
+            <div class="eco-card">
+                <h3>Make</h3>
+                <ul>
+                    <li><strong>Qwen Image:</strong> Image generation and editing. (Plus, Pro)</li>
+                    <li><strong>Qwen Video:</strong> Text-to-video generation. (Pro)</li>
+                </ul>
+            </div>
+            <div class="eco-card">
+                <h3>Build</h3>
+                <ul>
+                    <li><strong>Qwen Code:</strong> AI coding agent for IDEs/terminals. (Free, Plus, Pro)</li>
+                    <li><strong>Web Dev:</strong> No-code website builder from prompts. (Plus, Pro)</li>
+                    <li><strong>No-code apps:</strong> Not confirmed as a native tool. Use Qwen API with third-party platforms like Bubble or Make.</li>
+                </ul>
+            </div>
+            <div class="eco-card">
+                <h3>Connect</h3>
+                <ul>
+                    <li><strong>Qwen API:</strong> OpenAI-compatible API for custom apps. (Pay-as-you-go)</li>
+                    <li><strong>Realtime API:</strong> Low-latency speech-to-speech. (Pay-as-you-go)</li>
+                    <li><strong>Batch API:</strong> Offline, low-cost data processing. (Pay-as-you-go)</li>
+                    <li><strong>Web Search & Function Calling:</strong> Agent tool integrations. (Included in API/Pro)</li>
+                </ul>
+            </div>
+            <div class="eco-card">
+                <h3>Leave it running</h3>
+                <ul>
+                    <li><strong>Deep Research:</strong> Autonomous multi-step research agent. (Pro)</li>
+                    <li><strong>Qwen Model Studio:</strong> Managed cloud hosting for enterprise deployments. (Enterprise)</li>
+                </ul>
+            </div>
+            <div class="eco-card">
+                <h3>Apps</h3>
+                <ul>
+                    <li><strong>Phone:</strong> iOS and Android apps available.</li>
+                    <li><strong>Laptop:</strong> macOS and Windows desktop apps available.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="models">
+        <h2>4. Models</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Model</th>
+                    <th>Best For</th>
+                    <th>API Price (per 1M tokens)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Qwen-Max</strong></td>
+                    <td>Complex reasoning, coding, deep research.</td>
+                    <td>~$1.50 - $1.60 input / $4.50 - $6.40 output</td>
+                </tr>
+                <tr>
+                    <td><strong>Qwen-Plus</strong></td>
+                    <td>Balanced performance and everyday work tasks.</td>
+                    <td>~$0.40 input / $1.20 output</td>
+                </tr>
+                <tr>
+                    <td><strong>Qwen-Turbo</strong></td>
+                    <td>High-speed, low-latency, simple tasks.</td>
+                    <td>~$0.05 input / $0.20 output</td>
+                </tr>
+                <tr>
+                    <td><strong>Qwen-VL / Omni</strong></td>
+                    <td>Multimodal tasks (vision, audio, video understanding).</td>
+                    <td>Starts at ~$0.065 input (varies by modality)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p><em>Note: Prices are based on Alibaba Cloud Model Studio international rates. New accounts often receive a 1M token free quota per model for 90 days.</em></p>
+    </section>
+
+    <section id="plans">
+        <h2>5. Plans</h2>
+        <ul>
+            <li><strong>Free Tier:</strong> $0/month. Guest chat access, basic daily limits, 1M free API tokens per model for 90 days.</li>
+            <li><strong>Lite Plan:</strong> ~$4/month. Higher chat limits and basic multimodal access.</li>
+            <li><strong>Plus Plan:</strong> ~$19/month. Advanced reasoning, document processing, and priority access.</li>
+            <li><strong>Pro Plan:</strong> ~$99/month. Maximum usage limits, early access to new models, and advanced agent features.</li>
+            <li><strong>Enterprise / Token Plans:</strong> Custom pay-as-you-go or volume pricing via Alibaba Cloud Model Studio.</li>
+        </ul>
+        <p><span class="highlight"><strong>Best first choice for work:</strong> The Plus Plan ($19/month).</span> It offers the best balance of advanced features (like document processing and better reasoning) and affordable cost for most professionals, without the high price of the Pro tier.</p>
+    </section>
+
+    <section id="build-host">
+        <h2>6. How to Build and Host Your Own Product</h2>
+        <ol>
+            <li><strong>Plan:</strong> Define your use case. Select the right model (e.g., Qwen-Plus for balanced cost and capability).</li>
+            <li><strong>Prototype:</strong> Use Qwen Chat or Web Dev to test your prompts and mock up the user interface.</li>
+            <li><strong>Build:</strong> Use Qwen Code and the OpenAI-compatible Qwen API to develop your application.</li>
+            <li><strong>Test:</strong> Use the Batch API for offline evaluation of large datasets, and the Realtime API to check latency.</li>
+            <li><strong>Go Live:</strong> The Qwen API is hosted by Alibaba Cloud. However, you can also <strong>self-host</strong> open-weight Qwen models on your own servers. For UK/EU users, it is highly recommended to host open-weight models on UK-based cloud infrastructure (e.g., AWS London or Azure UK South) to maintain data residency.</li>
+        </ol>
+    </section>
+
+    <section id="limits">
+        <h2>7. Where It Is Not the Right Tool</h2>
+        <ul>
+            <li><strong>Content Limits:</strong> Qwen has strict content moderation aligned with Chinese regulations. It may refuse to answer questions about sensitive geopolitical topics or specific historical events.</li>
+            <li><strong>UK/EU Data Residency:</strong> The API and open models are available in the UK. However, the official consumer Qwen app and some default hosted API services may route data through servers outside the UK/EU. </li>
+            <li><strong>GDPR Warning:</strong> Do not use the default hosted API for highly sensitive UK/EU personal data unless you have a signed Data Processing Agreement (DPA). For strict GDPR compliance, you must self-host the open-weight Qwen models on local UK/EU infrastructure.</li>
+        </ul>
+    </section>
+
+    <section id="sources">
+        <h2>8. Sources</h2>
+        <ul>
+            <li><a class="source-link" href="https://qwen.ai/" target="_blank">https://qwen.ai/</a> (Official Qwen website and features)</li>
+            <li><a class="source-link" href="https://qwen.ai/apiplatform" target="_blank">https://qwen.ai/apiplatform</a> (API platform and model details)</li>
+            <li><a class="source-link" href="https://www.alibabacloud.com/help/en/model-studio/model-pricing" target="_blank">https://www.alibabacloud.com/help/en/model-studio/model-pricing</a> (Alibaba Cloud Model Studio pricing)</li>
+            <li><a class="source-link" href="https://www.alibabacloud.com/en/solutions/generative-ai/qwen" target="_blank">https://www.alibabacloud.com/en/solutions/generative-ai/qwen</a> (Qwen ecosystem overview)</li>
+        </ul>
+        <p><strong>Date checked:</strong> December 28, 2026</p>
+    </section>
+
+</div>
+
+<script>
+    function showJob(id) {
+        // Hide all job details
+        document.querySelectorAll('.job-detail').forEach(function(el) {
+            el.style.display = 'none';
+        });
+        // Show the selected job detail
+        var selected = document.getElementById('job-' + id);
+        if (selected) {
+            selected.style.display = 'block';
+        }
+    }
+
+    function downloadHTML() {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qwen-ecosystem-research.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

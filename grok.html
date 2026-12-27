@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grok AI Ecosystem Guide</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d24;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #7c9cff;
+      --border: #2a2f3a;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 1rem;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2rem 0 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; color: var(--accent); }
+    p, li { margin-bottom: 0.5rem; color: var(--text); }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .intro { margin-bottom: 1.5rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .jobs button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .jobs button:hover, .jobs button.active {
+      border-color: var(--accent);
+      background: #222632;
+    }
+    .job-detail {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 0.5rem 0 1rem;
+    }
+    .job-detail.show { display: block; }
+    .job-detail strong { color: var(--ok); }
+    .group { margin-bottom: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 0.75rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.6rem;
+      text-align: left;
+    }
+    th { background: #222632; }
+    ul { padding-left: 1.25rem; margin-bottom: 0.75rem; }
+    a { color: var(--accent); }
+    .sources li { margin-bottom: 0.4rem; word-break: break-all; }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (min-width: 600px) {
+      body { padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Grok AI Ecosystem</h1>
+    <p class="muted">Checked 27 December 2026. Facts from official pages only.</p>
+
+    <section class="intro">
+      <h2>1. Introduction</h2>
+      <p>Grok is an AI assistant. It chats, searches, creates images and video, codes, and runs agents.</p>
+      <p>It is made by SpaceX Super Intelligence (often still called xAI or SpaceXAI). You use it on grok.com, the iOS and Android apps, and inside X.</p>
+    </section>
+
+    <section>
+      <h2>2. What do you want to do?</h2>
+      <p class="muted">Tap a job. You will see the tool, what it does, and one example prompt.</p>
+      <div class="jobs" id="jobs">
+        <button type="button" data-job="chat">Ask questions or research</button>
+        <div class="job-detail" id="job-chat">
+          <p><strong>Tool:</strong> Grok Chat (grok.com or apps)</p>
+          <p><strong>What it does:</strong> Answers with reasoning and real-time web/X search.</p>
+          <p><strong>Example prompt:</strong> Summarise the latest news about electric vehicles and cite sources.</p>
+        </div>
+
+        <button type="button" data-job="voice">Talk out loud</button>
+        <div class="job-detail" id="job-voice">
+          <p><strong>Tool:</strong> Grok Voice (apps and web)</p>
+          <p><strong>What it does:</strong> Spoken conversation with low latency.</p>
+          <p><strong>Example prompt:</strong> Explain how batteries work, keep it simple, and pause for my questions.</p>
+        </div>
+
+        <button type="button" data-job="image">Make an image</button>
+        <div class="job-detail" id="job-image">
+          <p><strong>Tool:</strong> Grok Imagine (inside Chat or Imagine)</p>
+          <p><strong>What it does:</strong> Creates and edits still images from text or photos.</p>
+          <p><strong>Example prompt:</strong> A clean product photo of a blue water bottle on white, soft studio light.</p>
+        </div>
+
+        <button type="button" data-job="video">Make a short video</button>
+        <div class="job-detail" id="job-video">
+          <p><strong>Tool:</strong> Grok Imagine video</p>
+          <p><strong>What it does:</strong> Generates short clips (text, image, or references).</p>
+          <p><strong>Example prompt:</strong> A 6-second clip of a paper boat floating on a calm pond at sunset.</p>
+        </div>
+
+        <button type="button" data-job="code">Write or fix code</button>
+        <div class="job-detail" id="job-code">
+          <p><strong>Tool:</strong> Grok Build (editor / terminal / coding agents)</p>
+          <p><strong>What it does:</strong> Plans, writes, edits, and reviews code with agents.</p>
+          <p><strong>Example prompt:</strong> Add a dark mode toggle to this React component and keep accessibility.</p>
+        </div>
+
+        <button type="button" data-job="docs">Work with documents</button>
+        <div class="job-detail" id="job-docs">
+          <p><strong>Tool:</strong> Grok Chat (file upload)</p>
+          <p><strong>What it does:</strong> Summarises and extracts from PDFs, spreadsheets, code, and more.</p>
+          <p><strong>Example prompt:</strong> Extract all action items and deadlines from this PDF meeting notes.</p>
+        </div>
+
+        <button type="button" data-job="agent">Hand off ongoing work</button>
+        <div class="job-detail" id="job-agent">
+          <p><strong>Tool:</strong> Grok Bot</p>
+          <p><strong>What it does:</strong> Always-on agents with their own computer; they use your tools and ask for approval.</p>
+          <p><strong>Example prompt:</strong> Monitor this Notion board each morning and draft a short status update for Slack.</p>
+        </div>
+
+        <button type="button" data-job="api">Add Grok to my own app</button>
+        <div class="job-detail" id="job-api">
+          <p><strong>Tool:</strong> Grok API (console.x.ai / api.x.ai)</p>
+          <p><strong>What it does:</strong> One key for chat, tools, images, video, and voice APIs.</p>
+          <p><strong>Example prompt:</strong> (In your code) Call model grok-4.7 with the user message and return JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. The whole ecosystem</h2>
+      <p>Grouped as requested. Plan notes use the current X Subscription tiers (Free, Plus, Premium, Super, Ultra).</p>
+
+      <div class="group">
+        <h3>Talk</h3>
+        <div class="card">
+          <p><strong>Grok Chat</strong> — Text chat with reasoning and real-time search. Free (limited); fuller on paid plans.</p>
+          <p><strong>Grok Voice</strong> — Spoken conversations. Available in apps/web; limits scale with plan.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Make</h3>
+        <div class="card">
+          <p><strong>Grok Imagine (images)</strong> — Create and edit images. Limited on Free; included from Plus.</p>
+          <p><strong>Grok Imagine (video)</strong> — Short video generation. Not on Free or Plus; included from Premium.</p>
+          <p><strong>Audio generation (music / standalone TTS in consumer app)</strong> — Voice mode and Voice API exist. Full standalone music tool: Not confirmed as a separate consumer product beyond voice/video audio.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Build</h3>
+        <div class="card">
+          <p><strong>Grok Build</strong> — Coding agents, editor/terminal workflows, code review. Limited on Free; included from Plus. Cloud agents, automations, and code/app hosting (Origin) from Premium.</p>
+          <p><strong>No-code app building</strong> — Grok Bot can build and host some web apps (with database and storage mentioned in product demos). Full no-code visual builder for arbitrary apps: Not confirmed as a separate product name.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Connect</h3>
+        <div class="card">
+          <p><strong>Web, iOS, Android apps</strong> — Main ways to use Grok. Free to try.</p>
+          <p><strong>X integration</strong> — Grok inside X; X benefits come with paid X Subscription plans when you connect an X account.</p>
+          <p><strong>Grok API</strong> — Chat, tools, search, images, video, voice. API access listed from Plus on the consumer plans; usage is billed per token/credit on the developer console.</p>
+          <p><strong>Connectors</strong> — Link tools (email, files, calendar, and many others for Bot). Available in product; exact free vs paid split: see plan limits.</p>
+          <p><strong>Phone and laptop apps</strong> — iOS and Android apps exist. Desktop: Grok Build / Bot support on macOS is listed for Bot; full dedicated Windows desktop app for Chat: Not confirmed on the pages checked.</p>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Leave it running</h3>
+        <div class="card">
+          <p><strong>Grok Bot</strong> — Always-on agents with their own computer, connectors, approvals, and routines. Included on Premium, Super, and Ultra (not Plus).</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Models</h2>
+      <p>Current flagship and media models from official docs (api / models pages).</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Best for</th>
+            <th>API price (confirmed)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Grok 4.7</td>
+            <td>Flagship for code, agents, chat, and knowledge work. 500k context. Configurable reasoning.</td>
+            <td>$2.00 / 1M input tokens<br>$6.00 / 1M output tokens</td>
+          </tr>
+          <tr>
+            <td>Grok 4.6 / 4.5</td>
+            <td>Also listed for text, reasoning, and code. Same headline pricing band on the API product page.</td>
+            <td>$2.00 / 1M input<br>$6.00 / 1M output</td>
+          </tr>
+          <tr>
+            <td>Image 2.0 (Imagine)</td>
+            <td>Image generation and editing</td>
+            <td>From about $0.02–$0.04+ per image (depends on model/resolution; media input often $0.01/img)</td>
+          </tr>
+          <tr>
+            <td>Video 1.5 / Lite (Imagine)</td>
+            <td>Short video (text / image / references)</td>
+            <td>From about $0.02/sec (Lite) to $0.08/sec (1.5); resolution options include 480p–1080p</td>
+          </tr>
+          <tr>
+            <td>Voice API</td>
+            <td>Speech-to-speech, TTS, STT</td>
+            <td>STS around $0.08/min (and related rates for TTS/STT listed in docs)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="muted">Older or specialised models may still appear in docs. Always check the live models and pricing pages before budgeting.</p>
+    </section>
+
+    <section>
+      <h2>5. Plans</h2>
+      <p>New customers use The X Subscription (Grok + Grok Build + X benefits on one bill). Prices from grok.com/pricing and official docs. Tax may apply. Annual options exist at lower effective monthly rates.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Monthly</th>
+            <th>What it includes (high level)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free</td>
+            <td>$0</td>
+            <td>Limited chat, limited image generation, limited Grok Build agent use. Standard X.</td>
+          </tr>
+          <tr>
+            <td>Plus</td>
+            <td>$8</td>
+            <td>Base shared weekly AI usage pool. Grok Chat, Grok Build, Grok API access, images. X checkmark and creator tools. No video. No Grok Bot.</td>
+          </tr>
+          <tr>
+            <td>Premium</td>
+            <td>$30</td>
+            <td>4× Plus usage. Grok Bot, latest models, images and videos, cloud agents &amp; automations, code/app hosting. Stronger X Premium+ style benefits.</td>
+          </tr>
+          <tr>
+            <td>Super</td>
+            <td>$100</td>
+            <td>15× Plus usage. Everything in Premium plus higher limits, early features, faster peak responses.</td>
+          </tr>
+          <tr>
+            <td>Ultra</td>
+            <td>$200</td>
+            <td>50× Plus usage. Highest limits and earliest access.</td>
+          </tr>
+          <tr>
+            <td>Teams</td>
+            <td>$30 / $100 / $200 per seat</td>
+            <td>Matches Premium / Super / Ultra seat. Central billing. Plus not offered for teams.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>Best first choice for work:</strong> Premium ($30/month).</p>
+      <p>Why: It unlocks Grok Bot, video, cloud agents, hosting features, and 4× the base usage. Plus is cheaper but lacks Bot and video. Super/Ultra add capacity, not the core work tools.</p>
+      <p class="muted">Enterprise and custom contracts are available via sales. Legacy SuperGrok / older Cursor-style plans may still exist for existing users.</p>
+    </section>
+
+    <section>
+      <h2>6. How to build and host our own product with it</h2>
+      <ol>
+        <li><strong>Plan</strong> — Use Grok Chat to refine the idea, user flows, and tech choices.</li>
+        <li><strong>Prototype</strong> — Use Chat + Imagine for UI mockups. Use Grok Build for early code.</li>
+        <li><strong>Build</strong> — Develop with Grok Build agents or call the Grok API from your own stack (OpenAI-compatible style endpoints at api.x.ai).</li>
+        <li><strong>Test</strong> — Run agents on staging, review code with AI review features, and test voice/image endpoints if needed.</li>
+        <li><strong>Go live</strong> — Ship your app on your normal host (Vercel, AWS, your VPS, etc.).</li>
+      </ol>
+      <p><strong>Can Grok host the product itself?</strong> Premium and higher list “Code &amp; app hosting” / Origin and Grok Bot can deploy certain full-stack web apps. For a general public product under your own domain and brand, plan to host on a normal cloud host and call the Grok API. Exact limits of built-in hosting: confirm on current product pages for your use case.</p>
+    </section>
+
+    <section>
+      <h2>7. Where it is not the right tool</h2>
+      <ul>
+        <li>Very high volume or specialised workloads may need the API with careful rate-limit and cost planning, or Enterprise contracts.</li>
+        <li>Free and Plus lack video generation and Grok Bot.</li>
+        <li>Weekly usage pools can run out; paid features pause until reset or you buy extra credits / upgrade.</li>
+        <li>Some third-party models inside Grok Build are billed separately.</li>
+        <li>It is not a full replacement for every specialised creative suite, database host, or regulated industry system by itself.</li>
+      </ul>
+      <p><strong>UK availability:</strong> Grok is available in the UK (web, apps, and listed referral-eligible countries include the UK). No official page checked for this guide stated that core Chat, Imagine, Build, Bot, or API are blocked in the UK. Region-based third-party model limits can appear inside Grok Build; use Auto or another model if one is missing. Always re-check the live help pages for your account.</p>
+    </section>
+
+    <section>
+      <h2>8. Sources</h2>
+      <p class="muted">Checked 27 December 2026.</p>
+      <ul class="sources">
+        <li><a href="https://spacexsi.com/" target="_blank" rel="noopener">https://spacexsi.com/</a> — company / product overview</li>
+        <li><a href="https://grok.com/pricing" target="_blank" rel="noopener">https://grok.com/pricing</a> — plans and feature matrix</li>
+        <li><a href="https://docs.x.ai/x-subscription/pricing" target="_blank" rel="noopener">https://docs.x.ai/x-subscription/pricing</a> (also mirrored under docs.grok.com) — X Subscription prices</li>
+        <li><a href="https://grok.com/help/account-and-billing/pricing" target="_blank" rel="noopener">https://grok.com/help/account-and-billing/pricing</a> — pricing help</li>
+        <li><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener">https://docs.grok.com/developers/models</a> — models overview</li>
+        <li><a href="https://grok.com/product/api" target="_blank" rel="noopener">https://grok.com/product/api</a> — API product and sample pricing</li>
+        <li><a href="https://grok.com/product/bot" target="_blank" rel="noopener">https://grok.com/product/bot</a> — Grok Bot</li>
+        <li><a href="https://grok.com/help/security-and-privacy/regions" target="_blank" rel="noopener">https://grok.com/help/security-and-privacy/regions</a> — region / model notes</li>
+        <li><a href="https://x.ai/" target="_blank" rel="noopener">https://x.ai/</a> — historic xAI entry points (redirects / related)</li>
+      </ul>
+      <p class="muted">If a detail is not on these pages, this guide marks it “Not confirmed”.</p>
+    </section>
+
+    <footer>
+      Independent summary for personal use. Prices and features change. Verify on official sites before you buy or build.
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.jobs button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = 'job-' + btn.getAttribute('data-job');
+        var panel = document.getElementById(id);
+        var wasOpen = panel.classList.contains('show');
+        document.querySelectorAll('.job-detail').forEach(function (p) { p.classList.remove('show'); });
+        document.querySelectorAll('.jobs button').forEach(function (b) { b.classList.remove('active'); });
+        if (!wasOpen) {
+          panel.classList.add('show');
+          btn.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

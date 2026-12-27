@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Ecosystem — What It Is and How to Use It</title>
+<style>
+  :root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #1a1d2b;
+    --muted: #5a5f73;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --border: #e2e5ef;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 8px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+  h3 { font-size: 1.05rem; margin: 16px 0 6px; }
+  p { margin-bottom: 10px; }
+  .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-right: 6px;
+  }
+  .job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .job-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .job-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .job-btn.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px rgba(79,70,229,0.15); }
+  #job-result {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    min-height: 100px;
+    margin-bottom: 8px;
+  }
+  #job-result strong { color: var(--accent); }
+  .prompt-box {
+    background: #1e1e2e;
+    color: #e2e5ef;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .eco-group { margin-bottom: 8px; }
+  .eco-group h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .eco-item { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .eco-item:last-child { border-bottom: none; }
+  .eco-name { font-weight: 600; min-width: 140px; }
+  .eco-desc { color: var(--muted); font-size: 0.9rem; flex: 1; }
+  .eco-plan { font-size: 0.8rem; color: var(--accent); font-weight: 500; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .note { background: #fff8e6; border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; margin: 10px 0; }
+  .warn { background: #fef2f2; border-left: 3px solid #ef4444; padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; margin: 10px 0; }
+  .step { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+  .step-num {
+    background: var(--accent);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .source-list { font-size: 0.85rem; color: var(--muted); }
+  .source-list a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .source-list a:hover { text-decoration: underline; }
+  .source-list li { margin-bottom: 6px; }
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  .badge-yes { color: #16a34a; font-weight: 600; }
+  .badge-no { color: #dc2626; font-weight: 600; }
+  @media (max-width: 600px) {
+    body { padding: 12px; }
+    h1 { font-size: 1.5rem; }
+    .job-grid { grid-template-columns: 1fr 1fr; }
+    .eco-name { min-width: 100%; }
+    table { font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<h1>DeepSeek — Full Ecosystem Guide</h1>
+<p class="sub">Checked on 27 December 2026. Prices in USD unless stated. UK notes included.</p>
+
+<!-- 1. INTRODUCTION -->
+<h2>1. What is DeepSeek?</h2>
+<div class="card">
+  <p><strong>DeepSeek</strong> is an AI company from China. It makes large language models that you can chat with, use through an API, or run on your own computer.</p>
+  <p>The main products are:</p>
+  <ul>
+    <li><strong>DeepSeek Chat</strong> — a free web chat at chat.deepseek.com.</li>
+    <li><strong>DeepSeek API</strong> — pay-as-you-go access for developers.</li>
+    <li><strong>DeepSeek Harness</strong> — a free desktop agent for Mac and Windows.</li>
+    <li><strong>Open-weight models</strong> — downloadable under MIT licence.</li>
+  </ul>
+  <p>DeepSeek has no paid subscription plans. You pay only for API tokens, or use the chat for free. <span class="tag">Source: DeepSeek API Docs</span></p>
+</div>
+
+<!-- 2. WHAT DO YOU WANT TO DO? -->
+<h2>2. What do you want to do?</h2>
+<p>Click a job below. You will see which tool to open, what it does, and a prompt to try.</p>
+
+<div class="job-grid" id="jobGrid">
+  <button class="job-btn" data-job="chat">Ask a question</button>
+  <button class="job-btn" data-job="code">Write or fix code</button>
+  <button class="job-btn" data-job="agent">Do a multi-step task</button>
+  <button class="job-btn" data-job="api">Build an app with API</button>
+  <button class="job-btn" data-job="image">Understand an image</button>
+  <button class="job-btn" data-job="voice">Use voice</button>
+  <button class="job-btn" data-job="local">Run a model locally</button>
+  <button class="job-btn" data-job="app">Build a no-code app</button>
+</div>
+
+<div id="job-result">
+  <p>👆 Pick a job above to see the tool, what it does, and a prompt.</p>
+</div>
+
+<!-- 3. ECOSYSTEM -->
+<h2>3. The Whole Ecosystem</h2>
+
+<div class="eco-group">
+  <h3>💬 Talk</h3>
+  <div class="card">
+    <div class="eco-item">
+      <span class="eco-name">DeepSeek Chat (web)</span>
+      <span class="eco-desc">Free chat at chat.deepseek.com. Text only. Has "DeepThink" and search modes.</span>
+      <span class="eco-plan">Free</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">DeepSeek App (mobile)</span>
+      <span class="eco-desc">Phone app for iOS and Android. Text chat and voice messages.</span>
+      <span class="eco-plan">Free</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">DeepSeek Harness (desktop)</span>
+      <span class="eco-desc">Free agent app for macOS (Apple silicon, 13+) and 64-bit Windows. Works on folders on your computer.</span>
+      <span class="eco-plan">Free software; you pay for API tokens</span>
+    </div>
+  </div>
+</div>
+
+<div class="eco-group">
+  <h3>🎨 Make</h3>
+  <div class="card">
+    <div class="eco-item">
+      <span class="eco-name">Images</span>
+      <span class="eco-desc"><span class="badge-no">No native image generation.</span> DeepSeek Chat does not make pictures. V4.1 Flash can <em>read</em> images you upload, but cannot generate them.</span>
+      <span class="eco-plan">—</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Video</span>
+      <span class="eco-desc"><span class="badge-no">No video tool.</span> Not confirmed that DeepSeek offers any video generation or editing.</span>
+      <span class="eco-plan">—</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Audio (TTS / ASR)</span>
+      <span class="eco-desc">Standalone APIs for text-to-speech and speech-to-text. Not in the free chat.</span>
+      <span class="eco-plan">API only (paid)</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Documents (OCR)</span>
+      <span class="eco-desc">File parsing and OCR API. Reads pages and returns text.</span>
+      <span class="eco-plan">API only (paid)</span>
+    </div>
+  </div>
+</div>
+
+<div class="eco-group">
+  <h3>🔧 Build</h3>
+  <div class="card">
+    <div class="eco-item">
+      <span class="eco-name">DeepSeek API</span>
+      <span class="eco-desc">OpenAI-compatible and Anthropic-compatible API. Use model IDs <code>deepseek-flash</code> and <code>deepseek-v4-pro</code>.</span>
+      <span class="eco-plan">Pay-as-you-go</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Coding (in chat)</span>
+      <span class="eco-desc">Ask DeepSeek Chat to write code in many languages. No dedicated IDE.</span>
+      <span class="eco-plan">Free</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">No-code app building</span>
+      <span class="eco-desc"><span class="badge-no">No official no-code builder.</span> Third-party plugins (Nocco, ContextOS) add app-building to Harness, but they are not made by DeepSeek.</span>
+      <span class="eco-plan">—</span>
+    </div>
+  </div>
+</div>
+
+<div class="eco-group">
+  <h3>🔌 Connect</h3>
+  <div class="card">
+    <div class="eco-item">
+      <span class="eco-name">Web Search API</span>
+      <span class="eco-desc">Search the web or images. Returns results with citations.</span>
+      <span class="eco-plan">API only ($0.75 per 1,000 requests)</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Fetch API</span>
+      <span class="eco-desc">Fetch a web page and return its content.</span>
+      <span class="eco-plan">API only ($0.75 per 1,000 requests)</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Harness plugins</span>
+      <span class="eco-desc">Community plugins add tools like DevOps or app scaffolding. Not official DeepSeek products.</span>
+      <span class="eco-plan">Free (community)</span>
+    </div>
+  </div>
+</div>
+
+<div class="eco-group">
+  <h3>⏳ Leave it running</h3>
+  <div class="card">
+    <div class="eco-item">
+      <span class="eco-name">Agents (Harness)</span>
+      <span class="eco-desc">DeepSeek Harness runs multi-step agent tasks on your computer. You choose a folder and describe the job.</span>
+      <span class="eco-plan">Free software; API tokens cost money</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Phone + laptop sync</span>
+      <span class="eco-desc">Harness has a mobile companion app. You can watch and steer the agent from your phone.</span>
+      <span class="eco-plan">Free software</span>
+    </div>
+    <div class="eco-item">
+      <span class="eco-name">Background jobs / scheduling</span>
+      <span class="eco-desc"><span class="badge-no">Not confirmed.</span> No official scheduler or always-on cloud agent from DeepSeek.</span>
+      <span class="eco-plan">—</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. MODELS -->
+<h2>4. Models and API Prices</h2>
+<div class="card">
+  <p>DeepSeek has two current API models. Both have a <strong>1M-token context window</strong> and support thinking and non-thinking modes. <span class="tag">Source: DeepSeek API Docs, Artificial Analysis</span></p>
+  <table>
+    <tr><th>Model</th><th>API ID</th><th>Best for</th><th>Input (cache miss) off-peak / peak</th><th>Output off-peak / peak</th></tr>
+    <tr>
+      <td><strong>DeepSeek V4.1 Flash</strong></td>
+      <td><code>deepseek-flash</code></td>
+      <td>New work. Best balance of speed, cost, and agentic coding. Reads images natively.</td>
+      <td>$0.15 / $0.30 per 1M</td>
+      <td>$0.60 / $1.20 per 1M</td>
+    </tr>
+    <tr>
+      <td><strong>DeepSeek V4 Pro</strong></td>
+      <td><code>deepseek-v4-pro</code></td>
+      <td>Existing integrations only. DeepSeek says Flash beats it on performance, cost, and speed.</td>
+      <td>$0.66 / $1.32 per 1M</td>
+      <td>$1.98 / $3.96 per 1M</td>
+    </tr>
+  </table>
+  <p><strong>Cache-hit input</strong> is much cheaper: $0.003–$0.006 per 1M for Flash. Repeated prompts cost a fraction of new prompts. <span class="tag">Source: DeepSeek Pricing</span></p>
+  <p><strong>Peak hours</strong> are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday. All other times are off-peak. Peak prices are double. <span class="tag">Source: DeepSeek Pricing</span></p>
+  <p><strong>Tool API prices:</strong> Search $0.75 / 1K requests. Fetch $0.75 / 1K requests. OCR $0.225 / 1K pages. ASR $0.058 / hour (limited-time 50% off). TTS $0.225 / 10K characters (limited-time 50% off). <span class="tag">Source: DeepSeek API Docs</span></p>
+</div>
+
+<!-- 5. PLANS -->
+<h2>5. Plans</h2>
+<div class="card">
+  <p><strong>DeepSeek has no monthly subscription plans.</strong> There is no "Plus" or "Pro" tier. <span class="tag">Source: DeepSeek API Docs; Teltarif</span></p>
+  <table>
+    <tr><th>Option</th><th>Price</th><th>What you get</th></tr>
+    <tr>
+      <td><strong>Free Chat</strong></td>
+      <td>$0</td>
+      <td>Web and mobile chat. Text and voice messages. Search and DeepThink modes. No image generation.</td>
+    </tr>
+    <tr>
+      <td><strong>API (pay-as-you-go)</strong></td>
+      <td>Per token, see table above</td>
+      <td>Access to <code>deepseek-flash</code> and <code>deepseek-v4-pro</code>. Tool APIs extra. You top up a prepaid balance.</td>
+    </tr>
+    <tr>
+      <td><strong>Harness (desktop agent)</strong></td>
+      <td>$0 for software</td>
+      <td>Free agent app. You pay DeepSeek for the API tokens the agent uses. A small job can cost pennies; a long one can cost pounds.</td>
+    </tr>
+  </table>
+  <div class="note">
+    <strong>Best first choice for work:</strong> Use the <strong>free chat</strong> for simple questions. Use <strong>API with <code>deepseek-flash</code></strong> for coding and agent work. Why: Flash is cheaper than Pro, reads images, and DeepSeek's own launch data puts it ahead on agentic coding and tool use [citation:2]. Top up a small amount first so you control spending.
+  </div>
+</div>
+
+<!-- 6. BUILD AND HOST -->
+<h2>6. How to Build and Host Your Own Product</h2>
+<div class="card">
+  <div class="step"><span class="step-num">1</span><div><strong>Plan.</strong> Pick <code>deepseek-flash</code> unless you already have a V4 Pro integration. Write down the job your product does and the prompt that does it.</div></div>
+  <div class="step"><span class="step-num">2</span><div><strong>Prototype.</strong> Test the prompt in DeepSeek Chat first. It is free. When it works, move the same prompt to the API.</div></div>
+  <div class="step"><span class="step-num">3</span><div><strong>Build.</strong> Call the API from your own code. DeepSeek is OpenAI-compatible, so you can use the OpenAI SDK. Use <code>user_id</code> to separate your users [citation:6].</div></div>
+  <div class="step"><span class="step-num">4</span><div><strong>Test.</strong> Check edge cases, rate limits (2,500 concurrent for Flash), and costs. Watch your token use. Cache hits save a lot of money.</div></div>
+  <div class="step"><span class="step-num">5</span><div><strong>Go live.</strong> DeepSeek <strong>does not host your product</strong>. It only provides the model API. You need your own hosting for your app. Common choices: Vercel, Netlify, Render, Fly.io, or a VPS. DeepSeek Harness runs on your own computer, not in the cloud.</div></div>
+  <div class="warn"><strong>Hosting answer:</strong> DeepSeek cannot host your product. Use a separate hosting service for your app. The API is the only DeepSeek part that runs on their servers.</div>
+</div>
+
+<!-- 7. LIMITS -->
+<h2>7. Where DeepSeek Is Not the Right Tool</h2>
+<div class="card">
+  <ul>
+    <li><strong>No image generation.</strong> If you need pictures, use a different tool.</li>
+    <li><strong>No video tool.</strong> Not confirmed that DeepSeek offers any video features.</li>
+    <li><strong>No no-code app builder.</strong> You must write code or use third-party plugins.</li>
+    <li><strong>No cloud hosting.</strong> DeepSeek does not host your product. You need your own server.</li>
+    <li><strong>No subscription plan.</strong> You cannot pay a flat monthly fee for unlimited use. API costs scale with use.</li>
+    <li><strong>Agent costs can add up.</strong> Harness sends the task, tools, and history back to the model at every step. Long jobs reuse the same words many times. Off-peak prices are half of peak, and cache hits are very cheap, but a long session with no cache reuse can cost pounds [citation:7].</li>
+    <li><strong>Data is processed overseas.</strong> DeepSeek is a Chinese company. UK users should check their own data rules. One UK source notes "potentially security risk" due to data transfer to China [citation:12].</li>
+    <li><strong>UK availability:</strong> DeepSeek Harness is available in the UK. DeepSeek calls it a public preview "worldwide" with no country limits. The desktop app runs on Apple silicon Macs (macOS 13+) and 64-bit Windows [citation:7].</li>
+    <li><strong>UK VAT:</strong> DeepSeek's pricing page does not mention UK VAT. Check before you budget [citation:7].</li>
+  </ul>
+</div>
+
+<!-- 8. SOURCES -->
+<h2>8. Sources</h2>
+<div class="card">
+  <ul class="source-list">
+    <li>DeepSeek API Docs — Models & Pricing: <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank">api-docs.deepseek.com/quick_start/pricing</a> (checked 27 Dec 2026)</li>
+    <li>DeepSeek API Docs — Rate Limit & Isolation: <a href="https://api-docs.deepseek.com/quick_start/rate_limit" target="_blank">api-docs.deepseek.com/quick_start/rate_limit</a> (checked 27 Dec 2026)</li>
+    <li>DeepSeek API Docs — Full App Experience via API: <a href="https://api-docs.deepseek.com/news/news251112" target="_blank">api-docs.deepseek.com/news/news251112</a> (checked 27 Dec 2026)</li>
+    <li>Artificial Analysis — DeepSeek model comparison: <a href="https://artificialanalysis.ai/models/deepseek" target="_blank">artificialanalysis.ai/models/deepseek</a> (checked 27 Dec 2026)</li>
+    <li>aiagents.org.uk — DeepSeek Harness UK: Cost, Setup and Is It Safe?: <a href="https://aiagents.org.uk/deepseek-harness-uk/" target="_blank">aiagents.org.uk/deepseek-harness-uk</a> (checked 27 Dec 2026)</li>
+    <li>Claude Fable 5 — DeepSeek Models comparison: <a href="https://claudefable.com/deepseek-models" target="_blank">claudefable.com/deepseek-models</a> (checked 27 Dec 2026)</li>
+    <li>Teltarif.de — KI-Assistenten im Check (DeepSeek section): <a href="https://www.teltarif.de/ki-assistenten-chatgpt-gemini/deepseek" target="_blank">teltarif.de</a> (checked 27 Dec 2026)</li>
+  </ul>
+  <p style="margin-top:12px;font-size:0.8rem;color:var(--muted);">Note: Some sources are third-party. Official DeepSeek pages were used first for pricing and features. Where facts could not be confirmed, the page says "Not confirmed".</p>
+</div>
+
+<script>
+  const jobs = {
+    chat: {
+      tool: "DeepSeek Chat (chat.deepseek.com)",
+      what: "Free text chat. Use it for questions, writing, and simple research. Turn on DeepThink for harder reasoning.",
+      prompt: "Explain the difference between a token and a word in simple English. Give one example."
+    },
+    code: {
+      tool: "DeepSeek Chat or API (deepseek-flash)",
+      what: "Ask for code in many languages. For bigger projects, use DeepSeek Harness so the agent can edit files on your computer.",
+      prompt: "Write a Python function that reads a CSV file and prints the average of the 'price' column. Handle missing values."
+    },
+    agent: {
+      tool: "DeepSeek Harness (desktop app)",
+      what: "A free agent that runs on your Mac or Windows computer. You pick a folder and describe a job. It can read and edit files.",
+      prompt: "Look at the files in this folder. Find every Python file that has a syntax error. List the file names and the errors."
+    },
+    api: {
+      tool: "DeepSeek API (platform.deepseek.com)",
+      what: "Pay-as-you-go API. OpenAI-compatible. Use model ID deepseek-flash. Top up a small balance first.",
+      prompt: "Use the OpenAI Python SDK with base_url='https://api.deepseek.com' and model='deepseek-flash' to summarize a paragraph."
+    },
+    image: {
+      tool: "DeepSeek Chat (upload an image) or API with deepseek-flash",
+      what: "V4.1 Flash can read images you upload. It can describe them, read text in them, or answer questions about them. It cannot generate images.",
+      prompt: "Here is a screenshot of an error message. Explain what went wrong and how to fix it."
+    },
+    voice: {
+      tool: "DeepSeek mobile app (voice messages) or ASR/TTS API",
+      what: "The free mobile app lets you send voice messages. The API has separate speech-to-text and text-to-speech endpoints, but they cost money.",
+      prompt: "Transcribe this audio file and return the text with timestamps. (Use the ASR API.)"
+    },
+    local: {
+      tool: "Open-weight models from Hugging Face",
+      what: "DeepSeek publishes weights for V4.1 Flash, V4, R1, and others under MIT licence. You can run them on your own hardware. Small models are slow and make more mistakes.",
+      prompt: "Download DeepSeek-V4.1-Flash weights and run them with vLLM on a machine with enough GPU memory."
+    },
+    app: {
+      tool: "No official tool. Third-party plugin (Nocco) for Harness.",
+      what: "DeepSeek has no official no-code app builder. Nocco is a community plugin that adds app scaffolding, a live preview, and a database to Harness. It is not made by DeepSeek.",
+      prompt: "Build a simple employee list app with sign-in, a table of names and departments, and a button to add a row."
+    }
+  };
+
+  const grid = document.getElementById('jobGrid');
+  const result = document.getElementById('job-result');
+
+  grid.addEventListener('click', function(e) {
+    const btn = e.target.closest('.job-btn');
+    if (!btn) return;
+    document.querySelectorAll('.job-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const key = btn.dataset.job;
+    const j = jobs[key];
+    result.innerHTML = `
+      <p><strong>Tool to open:</strong> ${j.tool}</p>
+      <p><strong>What it does:</strong> ${j.what}</p>
+      <p><strong>Example prompt:</strong></p>
+      <div class="prompt-box">${j.prompt}</div>
+    `;
+  });
+</script>
+
+</body>
+</html>

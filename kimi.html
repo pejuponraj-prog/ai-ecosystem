@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimi AI — The Full Ecosystem (Dec 2026)</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --paper:#fafafa; --card:#ffffff; --line:#e5e5e5;
+    --accent:#111111; --soft:#f0f0f0; --muted:#666666; --good:#0a7d4f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--paper); color:var(--ink); line-height:1.55; font-size:16px;}
+  header{background:var(--accent); color:#fff; padding:48px 20px 40px; text-align:center;}
+  header h1{font-size:2rem; letter-spacing:4px; font-weight:800;}
+  header p{max-width:640px; margin:12px auto 0; color:#cfcfcf; font-size:0.95rem;}
+  nav{position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line);
+      overflow-x:auto; white-space:nowrap;}
+  nav a{display:inline-block; padding:12px 16px; text-decoration:none; color:var(--muted);
+        font-size:0.85rem; border-bottom:2px solid transparent;}
+  nav a:hover{color:var(--ink); border-bottom-color:var(--ink);}
+  main{max-width:900px; margin:0 auto; padding:24px 16px 64px;}
+  section{margin-top:48px;}
+  h2{font-size:1.4rem; margin-bottom:6px;}
+  h2 span.num{color:#bbb; font-weight:400; margin-right:8px;}
+  .sub{color:var(--muted); font-size:0.9rem; margin-bottom:18px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px;
+        padding:18px; margin-bottom:14px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;}
+  .tool h3{font-size:1rem; margin-bottom:4px;}
+  .tool p{font-size:0.9rem; color:#333;}
+  .plan{font-size:0.75rem; background:var(--soft); border-radius:20px; padding:3px 10px;
+        display:inline-block; margin-top:8px; color:#444;}
+  .price{font-size:1.6rem; font-weight:800;}
+  .price small{font-size:0.8rem; color:var(--muted); font-weight:400;}
+  table{width:100%; border-collapse:collapse; font-size:0.9rem; background:#fff;
+        border:1px solid var(--line); border-radius:12px; overflow:hidden; display:block; overflow-x:auto;}
+  th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap;}
+  th{background:var(--soft); font-size:0.8rem; text-transform:uppercase; letter-spacing:0.5px; color:#555;}
+  tr:last-child td{border-bottom:none;}
+  .jobs{list-style:none;}
+  .jobs li{margin-bottom:10px;}
+  .job-btn{width:100%; text-align:left; background:#fff; border:1px solid var(--line);
+           border-radius:10px; padding:14px 16px; font-size:1rem; cursor:pointer;
+           display:flex; justify-content:space-between; align-items:center;}
+  .job-btn:hover{border-color:var(--ink);}
+  .job-btn .arrow{color:#999;}
+  .job-detail{display:none; border:1px solid var(--line); border-top:none;
+              border-radius:0 0 10px 10px; padding:14px 16px; background:#fbfbfb; font-size:0.9rem;}
+  .job-detail.open{display:block;}
+  .job-detail .prompt{background:var(--soft); border-radius:8px; padding:10px; margin-top:8px;
+                      font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.85rem;}
+  .tag{display:inline-block; font-size:0.7rem; padding:2px 8px; border-radius:12px;
+       background:#e8f5ee; color:var(--good); margin-left:6px; vertical-align:middle;}
+  .warn{background:#fff8e6; border:1px solid #f0e0b0; border-radius:12px; padding:16px; font-size:0.9rem;}
+  .steps{counter-reset:s; list-style:none;}
+  .steps li{position:relative; padding:14px 16px 14px 52px; background:#fff;
+            border:1px solid var(--line); border-radius:12px; margin-bottom:10px; font-size:0.92rem;}
+  .steps li::before{counter-increment:s; content:counter(s); position:absolute; left:14px; top:14px;
+        width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+        display:flex; align-items:center; justify-content:center; font-size:0.8rem; font-weight:700;}
+  .steps li b{display:block; margin-bottom:2px;}
+  ul.plain{padding-left:20px; font-size:0.92rem;}
+  ul.plain li{margin-bottom:6px;}
+  .sources li{font-size:0.85rem; margin-bottom:8px; word-break:break-all;}
+  .sources a{color:#333; text-decoration:underline;}
+  .date-note{color:var(--muted); font-size:0.85rem;}
+  footer{text-align:center; color:var(--muted); font-size:0.8rem; padding:32px 16px; border-top:1px solid var(--line);}
+  @media(max-width:600px){ header h1{font-size:1.5rem;} body{font-size:15px;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KIMI</h1>
+  <p>The full ecosystem of Kimi, the AI assistant and agent family made by Moonshot AI.
+     Prices, models and tools checked on 27 December 2026.</p>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#jobs">Jobs</a>
+  <a href="#ecosystem">Ecosystem</a>
+  <a href="#models">Models</a>
+  <a href="#plans">Plans</a>
+  <a href="#build">Build a product</a>
+  <a href="#limits">Limits</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main>
+
+<!-- 1. INTRO -->
+<section id="intro">
+  <h2><span class="num">1</span>What is Kimi?</h2>
+  <p class="sub">Short introduction</p>
+  <div class="card">
+    <p>Kimi is an AI assistant and a family of AI tools. It can chat, search the web,
+       write documents, make slides, build websites, write code, and run agents that work
+       for hours on their own.</p>
+    <p style="margin-top:10px;">It is made by <b>Moonshot AI</b>, an AI company from China.
+       You use it on the web at <b>kimi.ai</b> (international) or kimi.com (China),
+       or in its phone and desktop apps.</p>
+    <p style="margin-top:10px;">Kimi is both a consumer product (chat, slides, docs, agents)
+       and a developer platform (the Kimi API, Kimi Code).</p>
+  </div>
+</section>
+
+<!-- 2. JOBS -->
+<section id="jobs">
+  <h2><span class="num">2</span>What do you want to do?</h2>
+  <p class="sub">Click a job to see the tool, what it does, and a prompt to try.</p>
+  <ul class="jobs" id="jobList"></ul>
+</section>
+
+<!-- 3. ECOSYSTEM -->
+<section id="ecosystem">
+  <h2><span class="num">3</span>The whole ecosystem</h2>
+  <p class="sub">Every current Kimi tool, grouped by what it is for. "Plans" shows which paid plans include it.</p>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Talk</h3>
+    <div class="grid">
+      <div class="tool card"><h3>Kimi Chat</h3><p>The main chat on kimi.ai and the mobile app. Web search, memory, long documents.</p><span class="plan">Free + all plans</span></div>
+      <div class="tool card"><h3>Mobile apps</h3><p>Kimi app for iOS, Android and HarmonyOS. Full chat on your phone.</p><span class="plan">Free + all plans</span></div>
+      <div class="tool card"><h3>Agent mode</h3><p>Chat that can use tools, run many steps, and finish whole tasks for you.</p><span class="plan">All plans (credit-based)</span></div>
+      <div class="tool card"><h3>Memory</h3><p>Kimi remembers facts about you and your projects across chats.</p><span class="plan">Free + all plans</span></div>
+      <div class="tool card"><h3>Voice chat mode</h3><p>Real-time voice conversation, like a phone call.</p><span class="plan">Not confirmed</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Make</h3>
+    <div class="grid">
+      <div class="tool card"><h3>Docs &amp; Sheets</h3><p>Write and edit documents, work with Excel files, convert formats, make charts.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Slides</h3><p>Make full presentations with AI design from a topic or a document.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Deep Research</h3><p>Multi-step web research that ends in a long, sourced report you can download.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Image generation</h3><p>Text to image, 1K/2K/4K, many sizes, JPG or PNG. In Agent mode via Creation Tools or plugins.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Video generation</h3><p>Text to video (4–12 seconds, many aspect ratios) via plugins.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Audio generation</h3><p>Text-to-speech (Mandarin voices) and sound effects from English text.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>3D Make</h3><p>AI-made 3D web pages, 3D models and 3D printing files. Remix and export.</p><span class="plan">Paid plans (credits)</span></div>
+      <div class="tool card"><h3>Design</h3><p>Design assets and creative work inside Agent mode (via plugins).</p><span class="plan">Paid plans (credits)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Build</h3>
+    <div class="grid">
+      <div class="tool card"><h3>Build (websites)</h3><p>Describe a web page or app and the Agent builds it, then deploys and shares it with a link. You can keep editing it by chatting.</p><span class="plan">Paid plans (credits; hosting ~0.08% credits/day while published)</span></div>
+      <div class="tool card"><h3>Kimi Code</h3><p>Coding agent in Desktop app, CLI and VS Code. Builds and edits real software projects. Works with K3 models.</p><span class="plan">Plus and above</span></div>
+      <div class="tool card"><h3>Kimi API</h3><p>Pay-per-use API for K3 models. OpenAI- and Anthropic-compatible endpoints, plus a Playground for testing.</p><span class="plan">Separate billing (no subscription needed)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Connect</h3>
+    <div class="grid">
+      <div class="tool card"><h3>Browser extension</h3><p>Kimi in your browser. The agent can read pages and do web tasks for you.</p><span class="plan">Free + all plans</span></div>
+      <div class="tool card"><h3>Plugins &amp; Skills</h3><p>Add extra powers (image/video/audio tools, widgets) inside chat and Kimi Work. You can also build your own.</p><span class="plan">Free + all plans</span></div>
+      <div class="tool card"><h3>Kimi Business</h3><p>Team plan: shared workspace, team management, admin controls for companies.</p><span class="plan">Business plan (contact sales; price not public)</span></div>
+      <div class="tool card"><h3>API integrations</h3><p>Use Kimi inside other tools: OpenAI/Anthropic-compatible APIs, Claude Code, Codex, OpenClaw and more.</p><span class="plan">Pay-per-use API</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-bottom:12px;">Leave it running</h3>
+    <div class="grid">
+      <div class="tool card"><h3>Kimi Claw</h3><p>Your own always-on AI assistant (a managed OpenClaw agent). Runs 24/7 in the cloud, on your PC, or on an Android phone. Connects to Telegram and WhatsApp, has memory, skills and 40GB storage.</p><span class="plan">Pro and above</span></div>
+      <div class="tool card"><h3>Agent Swarm</h3><p>Many agents work on your task in parallel, each with its own job.</p><span class="plan">Plus and above</span></div>
+      <div class="tool card"><h3>Scheduled tasks</h3><p>Jobs that run on a timer, like a daily briefing. Ultra: 25 scheduled tasks + 25 widget tasks.</p><span class="plan">Paid plans (Ultra: most)</span></div>
+      <div class="tool card"><h3>Goal Mode</h3><p>Give a long-term goal; Kimi plans the steps and keeps working toward it.</p><span class="plan">Pro and above</span></div>
+      <div class="tool card"><h3>Kimi Work</h3><p>Desktop agent app (Windows/macOS) for knowledge workers: Goal mode, plugins, widgets, dashboard.</p><span class="plan">Paid plans (credits)</span></div>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:14px;">
+    <b>Gaps:</b> Kimi has no dedicated music-generation tool and no confirmed real-time voice-call mode.
+    Video generation is short clips only (4–12 seconds). Phone apps exist for iOS and Android;
+    a laptop/desktop app exists for Kimi Work and Kimi Claw, plus the Kimi Code desktop app.
+  </div>
+</section>
+
+<!-- 4. MODELS -->
+<section id="models">
+  <h2><span class="num">4</span>Models</h2>
+  <p class="sub">Current K3 series. All have a 1,048,576-token (1M) context window and take text, image and video input.</p>
+  <table>
+    <tr><th>Model</th><th>Best for</th><th>Input (per 1M)</th><th>Output (per 1M)</th><th>Cached input</th></tr>
+    <tr><td><b>Kimi K3.2 Flash</b><span class="tag">Newest</span></td><td>Fast, cheap everyday work: document processing, extraction, classification, browser automation</td><td>$0.30</td><td>$1.20</td><td>$0.006</td></tr>
+    <tr><td><b>Kimi K3.1 Pro</b></td><td>Flagship. Complex coding, deep reasoning, 3D creation, financial research and modeling</td><td>$2.00</td><td>$10.00</td><td>$0.20</td></tr>
+    <tr><td><b>Kimi K3.1 Pro Highspeed</b></td><td>Same as K3.1 Pro, about 2–3× faster</td><td>$4.00</td><td>$20.00</td><td>$0.20</td></tr>
+    <tr><td><b>Kimi K3</b></td><td>Previous flagship. Long-horizon coding, knowledge work, deep reasoning. Open weights.</td><td>$3.00</td><td>$15.00</td><td>$0.30</td></tr>
+  </table>
+  <p class="date-note" style="margin-top:10px;">
+    Notes: API prices are USD per 1 million tokens, before tax. K3.1 Pro and K3 support batch
+    inference at 60% of the standard price. <b>K3.2 Flash is not open on the public API yet</b>
+    (contact sales; also listed on OpenRouter). Older K2 models have a 256K context and are being
+    retired by the end of December 2026.
+  </p>
+</section>
+
+<!-- 5. PLANS -->
+<section id="plans">
+  <h2><span class="num">5</span>Plans</h2>
+  <p class="sub">International prices in USD, checked 27 Dec 2026. Annual billing is charged as one upfront yearly payment.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Free</h3>
+      <p class="price">$0</p>
+      <p style="font-size:0.9rem;">Basic chat with limits. Exact limits are not public. No Kimi Code, no Claw.</p>
+    </div>
+    <div class="card">
+      <h3>Plus</h3>
+      <p class="price">$19<small>/month</small></p>
+      <p style="font-size:0.85rem; color:var(--muted);">$180/year ($15/month equivalent)</p>
+      <p style="font-size:0.9rem;">Kimi Code, Agent Swarm, Deep Research, office files, website deploy, more Agent credits.</p>
+    </div>
+    <div class="card" style="border-color:#111; border-width:2px;">
+      <h3>Pro <span class="tag">Best first choice</span></h3>
+      <p class="price">$39<small>/month</small></p>
+      <p style="font-size:0.85rem; color:var(--muted);">$372/year ($31/month equivalent)</p>
+      <p style="font-size:0.9rem;">Everything in Plus, 2× Agent credits, Goal Mode, and a dedicated Kimi Claw.</p>
+    </div>
+    <div class="card">
+      <h3>Max</h3>
+      <p class="price">$99<small>/month</small></p>
+      <p style="font-size:0.85rem; color:var(--muted);">$948/year ($79/month equivalent)</p>
+      <p style="font-size:0.9rem;">5× Agent credits, higher Agent task concurrency, 20 scheduled + 20 widget tasks, 100 projects, 50GB storage.</p>
+    </div>
+    <div class="card">
+      <h3>Ultra</h3>
+      <p class="price">$199<small>/month</small></p>
+      <p style="font-size:0.85rem; color:var(--muted);">$1,908/year ($159/month equivalent)</p>
+      <p style="font-size:0.9rem;">10× Agent credits, 4 parallel Agent tasks, 25 scheduled + 25 widget tasks, 100 projects, 50GB storage.</p>
+    </div>
+    <div class="card">
+      <h3>Kimi Business</h3>
+      <p class="price"><small>contact sales</small></p>
+      <p style="font-size:0.9rem;">Enterprise plan for teams: workspaces, team management, admin controls. Price not public.</p>
+    </div>
+  </div>
+  <p class="date-note" style="margin-top:10px;">
+    All membership features share one monthly credit pool — heavy use of one feature leaves fewer
+    credits for the others, and unused credits do not roll over. Kimi Code also has a rolling
+    5-hour usage limit. China-region plans (Go/Plus/Pro/Max/Ultra in yuan) are priced separately
+    on kimi.com.
+  </p>
+  <div class="card" style="margin-top:14px;">
+    <b>Best first choice for work: Pro ($39/month).</b>
+    <p style="font-size:0.92rem; margin-top:6px;">It is the cheapest plan that covers a full workday:
+    Kimi Code for programming, Deep Research for research, Agent Swarm and Goal Mode for big tasks,
+    and a dedicated always-on Kimi Claw. Plus ($19) is fine if you only need coding and research,
+    but it has no Claw and fewer credits.</p>
+  </div>
+</section>
+
+<!-- 6. BUILD & HOST -->
+<section id="build">
+  <h2><span class="num">6</span>Build and host your own product with Kimi</h2>
+  <p class="sub">From idea to live product.</p>
+  <ol class="steps">
+    <li><b>Plan</b>Talk to Kimi chat or Kimi Work. Describe your product and ask for a feature list, user stories and a tech-stack suggestion.</li>
+    <li><b>Prototype</b>Use the Build tool to generate a working web prototype from a description, or use Kimi Code to scaffold a real project. Iterate by chatting.</li>
+    <li><b>Build</b>Use Kimi Code (Desktop, CLI or VS Code) to write the full product. For backend AI features, call the Kimi API (OpenAI- or Anthropic-compatible).</li>
+    <li><b>Test</b>Use the API Playground to test prompts. Let Kimi Code write and run tests. Check costs per task, not just per token.</li>
+    <li><b>Go live</b>For simple websites: Kimi's Build tool can deploy and host them for you (a published site uses about 0.08% of your credits per day). For a real product with a backend and database, use a normal hosting service — Kimi does not host full-stack apps — and keep the Kimi API as the AI brain. Open-source K3 weights are also available for self-hosting.</li>
+  </ol>
+</section>
+
+<!-- 7. LIMITS -->
+<section id="limits">
+  <h2><span class="num">7</span>Where Kimi is not the right tool</h2>
+  <p class="sub">Limits and gaps to know before you commit.</p>
+  <div class="card">
+    <ul class="plain">
+      <li><b>Shared credits.</b> One monthly credit pool for everything. Heavy Agent use can leave nothing for Kimi Code or Deep Research.</li>
+      <li><b>Not unlimited.</b> Kimi Code has a rolling 5-hour limit, and its plans are for personal interactive use — not for running batch jobs in a product.</li>
+      <li><b>K3.2 Flash is not on the public API yet.</b> You can use it in Kimi's apps and Kimi Code, but product use goes through sales or OpenRouter.</li>
+      <li><b>Short videos only.</b> Video generation makes 4–12 second clips, not full films. No dedicated music tool.</li>
+      <li><b>Audio is limited.</b> Text-to-speech supports Mandarin voices; sound effects from English text. No confirmed real-time voice-call mode.</li>
+      <li><b>Thinking costs money.</b> K3.2 Flash always "thinks"; reasoning tokens are billed as output. At the default "max" effort it can overthink, so set effort to low or high for everyday work.</li>
+      <li><b>API limits.</b> Non-streaming requests time out after 900 seconds. K2 models are being retired by end of December 2026.</li>
+      <li><b>Privacy.</b> Kimi Claw and Kimi Work store your files and memory in Moonshot's cloud. Moonshot is a Chinese company. Check your data policy before adding client or sensitive data; self-host OpenClaw if you need full control.</li>
+      <li><b>Claw deployment.</b> Local Claw deployment supports Windows, macOS and Android — not iOS.</li>
+    </ul>
+  </div>
+  <div class="warn" style="margin-top:14px;">
+    <b>UK availability:</b> The international USD plans on kimi.ai are the ones listed in section 5.
+    UK-specific pricing, payment methods and any UK-only restrictions are <b>not confirmed</b> on
+    official pages — check the checkout page for your account. Taxes are calculated at checkout
+    based on your jurisdiction.
+  </div>
+</section>
+
+<!-- 8. SOURCES -->
+<section id="sources">
+  <h2><span class="num">8</span>Sources</h2>
+  <p class="sub">All pages checked on 27 December 2026.</p>
+  <div class="card">
+    <ul class="plain sources">
+      <li><a href="https://www.kimi.ai/help/membership/membership-pricing">Kimi Help Center — Membership pricing and plan overview</a> (international plans, benefits, credit rules, Claw and website hosting charges)</li>
+      <li><a href="https://platform.kimi.ai/docs/pricing/chat">Kimi API Platform — Model inference pricing</a> (K3/K2 prices, context caching, batch inference, K2 retirement)</li>
+      <li><a href="https://platform.kimi.ai/docs/models">Kimi API Platform — Model list</a> (current models and descriptions)</li>
+      <li><a href="https://platform.kimi.ai/docs/guide/quickstart">Kimi API Platform — Quickstart</a> (endpoints, model notes, multimodal input)</li>
+      <li><a href="https://www.kimi.ai/help/others/capability">Kimi Help Center — What can Kimi do?</a> (image, video and audio generation details)</li>
+      <li><a href="https://www.kimi.ai/help/">Kimi Help Center — Home</a> (full product list: Work, Claw, Code, Slides, Docs &amp; Sheets, Deep Research, Build, 3D Make, Business)</li>
+      <li><a href="https://platform.kimi.ai/docs/guide/use-kimi-in-openclaw">Kimi API Platform — Use Kimi in OpenClaw</a> (OpenClaw integrations: WhatsApp, Telegram, Discord, Slack, Signal)</li>
+      <li><a href="https://www.kimi.com/en/help/membership/membership-pricing">Kimi Help Center (China region) — Membership pricing</a> (China plans in yuan, for reference)</li>
+      <li><a href="https://www.kimi.ai/">kimi.ai</a> (homepage; K3.2 Flash rollout)</li>
+    </ul>
+      <p class="date-note" style="margin-top:10px;">Cross-checked against independent write-ups of the K3.2 Flash launch (22 Dec 2026) for API availability status and OpenRouter listing. Anything marked "Not confirmed" could not be verified on an official page.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Kimi ecosystem guide — independent research page. All prices and features checked 27 December 2026 and can change.
+</footer>
+
+<script>
+const jobs = [
+  {t:"Ask questions and chat", tool:"Kimi Chat (kimi.ai or the mobile app)",
+   what:"A smart chat with web search and memory. It reads long documents and answers in Chinese or English.",
+   prompt:"Summarise this 80-page report in 10 bullet points, then list the 3 biggest risks."},
+  {t:"Write or edit documents and spreadsheets", tool:"Docs & Sheets",
+   what:"Creates and edits documents, processes Excel files, converts formats and makes charts.",
+   prompt:"Turn this meeting transcript into a clean action-list document with owners and deadlines."},
+  {t:"Make a presentation", tool:"Slides",
+   what:"Builds a full, designed slide deck from a topic, an outline or an existing document.",
+   prompt:"Make a 12-slide pitch deck for a mobile coffee-ordering app, with a market-size slide."},
+  {t:"Do deep research on a topic", tool:"Deep Research",
+   what:"Runs multi-step web research and writes a long report with sources. You can download it.",
+   prompt:"Research the UK electric-van market 2024–2026 and write a report with sources."},
+  {t:"Build a website or web app", tool:"Build (Agent mode)",
+   what:"Describe what you want and the Agent builds a working web page, deploys it and gives you a share link. Edit it by chatting.",
+   prompt:"Build and publish a one-page site for my dog-walking service with prices and a booking form."},
+  {t:"Write or fix code", tool:"Kimi Code",
+   what:"A coding agent in a desktop app, CLI and VS Code. It reads your whole project, writes code and runs tests.",
+   prompt:"Find why the login test fails in this repo, fix it, and run the test suite."},
+  {t:"Make images, video or audio", tool:"Agent mode — Creation Tools / plugins",
+   what:"Generates images (up to 4K), short videos (4–12 s) and audio (speech, sound effects) right inside chat.",
+   prompt:"Generate a 2K image of a cosy reading nook in the rain, then a 6-second video zooming into it."},
+  {t:"Have an assistant that works 24/7", tool:"Kimi Claw",
+   what:"Your own always-on agent in the cloud. It has memory, 40GB storage, scheduled tasks, and talks to you on Telegram or WhatsApp.",
+   prompt:"Every weekday at 8am, check AI news and send me a 5-line summary on Telegram."}
+];
+const list = document.getElementById('jobList');
+jobs.forEach((j,i)=>{
+  const li = document.createElement('li');
+  li.innerHTML = `<button class="job-btn">${j.t}<span class="arrow">+</span></button>
+    <div class="job-detail">
+      <b>Open:</b> ${j.tool}<br><b>What it does:</b> ${j.what}
+      <div class="prompt">Try this: "${j.prompt}"</div>
+    </div>`;
+  list.appendChild(li);
+});
+list.addEventListener('click', e=>{
+  const btn = e.target.closest('.job-btn');
+  if(!btn) return;
+  const d = btn.nextElementSibling;
+  const open = d.classList.toggle('open');
+  btn.querySelector('.arrow').textContent = open ? '–' : '+';
+});
+</script>
+
+</body>
+</html>
