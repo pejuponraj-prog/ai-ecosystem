@@ -330,7 +330,7 @@
     </tr>
   </table>
   <div class="note">
-    <strong>Best first choice for work:</strong> Use the <strong>free chat</strong> for simple questions. Use <strong>API with <code>deepseek-flash</code></strong> for coding and agent work. Why: Flash is cheaper than Pro, reads images, and DeepSeek's own launch data puts it ahead on agentic coding and tool use. Top up a small amount first so you control spending.
+    <strong>Best first choice for work:</strong> Use the <strong>free chat</strong> for simple questions. Use <strong>API with <code>deepseek-flash</code></strong> for coding and agent work. Why: Flash is cheaper than Pro, reads images, and DeepSeek's own launch data puts it ahead on agentic coding and tool use [citation:2]. Top up a small amount first so you control spending.
   </div>
 </div>
 
@@ -339,7 +339,7 @@
 <div class="card">
   <div class="step"><span class="step-num">1</span><div><strong>Plan.</strong> Pick <code>deepseek-flash</code> unless you already have a V4 Pro integration. Write down the job your product does and the prompt that does it.</div></div>
   <div class="step"><span class="step-num">2</span><div><strong>Prototype.</strong> Test the prompt in DeepSeek Chat first. It is free. When it works, move the same prompt to the API.</div></div>
-  <div class="step"><span class="step-num">3</span><div><strong>Build.</strong> Call the API from your own code. DeepSeek is OpenAI-compatible, so you can use the OpenAI SDK. Use <code>user_id</code> to separate your users.</div></div>
+  <div class="step"><span class="step-num">3</span><div><strong>Build.</strong> Call the API from your own code. DeepSeek is OpenAI-compatible, so you can use the OpenAI SDK. Use <code>user_id</code> to separate your users [citation:6].</div></div>
   <div class="step"><span class="step-num">4</span><div><strong>Test.</strong> Check edge cases, rate limits (2,500 concurrent for Flash), and costs. Watch your token use. Cache hits save a lot of money.</div></div>
   <div class="step"><span class="step-num">5</span><div><strong>Go live.</strong> DeepSeek <strong>does not host your product</strong>. It only provides the model API. You need your own hosting for your app. Common choices: Vercel, Netlify, Render, Fly.io, or a VPS. DeepSeek Harness runs on your own computer, not in the cloud.</div></div>
   <div class="warn"><strong>Hosting answer:</strong> DeepSeek cannot host your product. Use a separate hosting service for your app. The API is the only DeepSeek part that runs on their servers.</div>
@@ -354,10 +354,10 @@
     <li><strong>No no-code app builder.</strong> You must write code or use third-party plugins.</li>
     <li><strong>No cloud hosting.</strong> DeepSeek does not host your product. You need your own server.</li>
     <li><strong>No subscription plan.</strong> You cannot pay a flat monthly fee for unlimited use. API costs scale with use.</li>
-    <li><strong>Agent costs can add up.</strong> Harness sends the task, tools, and history back to the model at every step. Long jobs reuse the same words many times. Off-peak prices are half of peak, and cache hits are very cheap, but a long session with no cache reuse can cost pounds.</li>
-    <li><strong>Data is processed overseas.</strong> DeepSeek is a Chinese company. UK users should check their own data rules. One UK source notes "potentially security risk" due to data transfer to China.</li>
-    <li><strong>UK availability:</strong> DeepSeek Harness is available in the UK. DeepSeek calls it a public preview "worldwide" with no country limits. The desktop app runs on Apple silicon Macs (macOS 13+) and 64-bit Windows.</li>
-    <li><strong>UK VAT:</strong> DeepSeek's pricing page does not mention UK VAT. Check before you budget.</li>
+    <li><strong>Agent costs can add up.</strong> Harness sends the task, tools, and history back to the model at every step. Long jobs reuse the same words many times. Off-peak prices are half of peak, and cache hits are very cheap, but a long session with no cache reuse can cost pounds [citation:7].</li>
+    <li><strong>Data is processed overseas.</strong> DeepSeek is a Chinese company. UK users should check their own data rules. One UK source notes "potentially security risk" due to data transfer to China [citation:12].</li>
+    <li><strong>UK availability:</strong> DeepSeek Harness is available in the UK. DeepSeek calls it a public preview "worldwide" with no country limits. The desktop app runs on Apple silicon Macs (macOS 13+) and 64-bit Windows [citation:7].</li>
+    <li><strong>UK VAT:</strong> DeepSeek's pricing page does not mention UK VAT. Check before you budget [citation:7].</li>
   </ul>
 </div>
 
