@@ -1,13 +1,40 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI ecosystem research</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#dff1f7;color:#06222e;font:17px/1.5 system-ui,sans-serif;padding:clamp(24px,6vw,72px) max(5vw,16px)}main{max-width:1000px;margin:auto}h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px}p{max-width:60ch;margin:0 0 28px}ul{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px}a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;background:#06222e;color:#eaf7fb;text-decoration:none;padding:22px 24px}a:hover,a:focus-visible{background:#ff2e7e;color:#06222e}b{font-size:26px}</style></head>
-<body><main><h1>AI ecosystem research</h1><p><strong>Research by Ponraj Asirwadam Paulraj</strong></p><p style="max-width:none"><a href="finder.html" style="background:#ff2e7e;color:#06222e;padding:26px 24px;flex-wrap:wrap"><b>Which AI is best for your job?</b><span>Search by work, with ranking</span></a><a href="steps.html" style="background:#0a3a4d;padding:26px 24px;flex-wrap:wrap;margin-top:4px"><b>Use AI step by step</b><span>For developers and testers</span></a></p><p>One page for each AI: its tools, models, prices, limits, and how to build and host a product with it. Choose one to open.</p><ul>
-<li><a href="chatgpt.html"><b>ChatGPT</b><span>OpenAI</span></a></li>
-<li><a href="gemini.html"><b>Gemini</b><span>Google</span></a></li>
-<li><a href="claude.html"><b>Claude</b><span>Anthropic</span></a></li>
-<li><a href="perplexity.html"><b>Perplexity</b><span>Perplexity AI</span></a></li>
-<li><a href="grok.html"><b>Grok</b><span>SpaceX Super Intelligence</span></a></li>
-<li><a href="deepseek.html"><b>DeepSeek</b><span>DeepSeek</span></a></li>
-<li><a href="qwen.html"><b>Qwen</b><span>Alibaba Cloud</span></a></li>
-<li><a href="kimi.html"><b>Kimi</b><span>Moonshot AI</span></a></li>
-</ul><p>Research by Ponraj Asirwadam Paulraj, done on 27 December 2026 with the help of AI tools. Prices change, so check the official site before buying.</p></main></body></html>
+<meta name="description" content="Find the best AI for your job, learn to use AI step by step, and read a guide to eight AI tools.">
+<style>
+:root{--ink:#0b1437;--pink:#ff2e7e}*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}h1,h2{margin:0;line-height:1.05;text-wrap:balance}a{color:inherit;text-decoration:none}:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 8px var(--ink)}
+header{position:relative;overflow:hidden;background:#2b1a8f;color:#fff;padding:clamp(44px,8vw,96px) 0 clamp(40px,6vw,70px)}
+.c{position:absolute;border-radius:50%;animation:fl 16s ease-in-out infinite alternate}.c1{width:46vw;height:46vw;background:#ff2e7e;right:-12vw;top:-18vw}.c2{width:30vw;height:30vw;background:#ffb52e;right:16vw;bottom:-21vw;animation-duration:21s;animation-direction:alternate-reverse}.c3{width:22vw;height:22vw;background:#19c8e6;left:-9vw;bottom:-11vw;animation-duration:18s}
+@keyframes fl{to{transform:translate(-5vw,4vw) scale(1.12)}}
+header .w{position:relative}h1{font-size:clamp(42px,8.4vw,92px);font-weight:800;letter-spacing:-.02em;max-width:11ch}.by{margin:16px 0 30px;font-weight:600}
+form{display:flex;background:#fff;padding:8px;max-width:760px;box-shadow:0 14px 0 #0b143766}input{flex:1;border:0;font:inherit;font-size:clamp(19px,2.6vw,25px);padding:14px 16px;color:var(--ink);background:#fff;min-height:62px}input:focus{outline:0}form:focus-within{outline:4px solid #ffb52e}
+form button{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;padding:0 clamp(16px,3vw,34px);cursor:pointer}form button:hover{background:var(--pink)}
+.run{overflow:hidden;background:var(--ink);color:#fff}.run div{display:flex;width:max-content;animation:run 46s linear infinite}.run:hover div,.run:focus-within div{animation-play-state:paused}.run a{padding:16px 24px;font-weight:600;white-space:nowrap}.run a:hover{background:var(--pink)}@keyframes run{to{transform:translateX(-50%)}}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:48px 0 60px}.big a{padding:30px;color:#fff;background:var(--pink);color:var(--ink);transition:transform .25s}.big a+a{background:#ffb52e}.big b{display:block;font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin-bottom:8px}.big a:hover,.ai:hover{transform:translateY(-8px)}
+h2{font-size:clamp(30px,5vw,52px);font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 56px}
+.ai{display:flex;flex-direction:column;min-height:250px;padding:22px;background:var(--b);transition:transform .25s;animation:up .7s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:calc(var(--i)*90ms)}
+@keyframes up{from{opacity:0;transform:translateY(60px) rotate(-3deg)}}.ai b{font-size:clamp(25px,2.7vw,33px);line-height:1.1;font-weight:800}.ai i{font-style:normal;font-size:16px}.ai p{margin:auto 0 0;font-weight:600}.ai .go{margin-top:12px;font-weight:400;font-size:16px;text-decoration:underline}.ai img{height:46px;width:auto;max-width:130px;object-fit:contain;align-self:flex-start;background:#fff;padding:7px;margin-bottom:14px}
+footer{background:var(--ink);color:#fff;padding:34px 0}footer p{margin:0;max-width:75ch}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai{min-height:220px;padding:18px}}@media(max-width:560px){.big{grid-template-columns:minmax(0,1fr)}.big a{padding:24px}form button{padding:0 14px}.ai{min-height:215px;padding:15px}.ai p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.run{overflow-x:auto}}
+</style></head><body>
+<header><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><div class="w"><h1>Find the best AI for your job</h1><p class="by">AI ecosystem research by Ponraj Asirwadam Paulraj</p>
+<form id="f"><input id="q" type="search" autocomplete="off" aria-label="What work do you want to do?" placeholder="Type a job"><button>Search</button></form></div></header>
+<nav class="run" aria-label="Popular jobs"><div id="run"></div></nav>
+<main class="w"><div class="big"><a href="finder.html"><b>Which AI is best?</b>Search 33 jobs. See the ranking, the cost and a prompt to copy.</a><a href="steps.html"><b>Use AI step by step</b>For developers and testers, from the first idea to the live app.</a></div>
+<h2>Meet the eight AIs</h2><div class="grid" id="g"></div></main>
+<footer><div class="w"><p>Research by Ponraj Asirwadam Paulraj, done in December 2026 with the help of AI tools. Prices change, so check the official site before buying. This site is independent. Product names belong to their own companies.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const L=[["chatgpt","ChatGPT","OpenAI","First for everyday chat, websites and pictures","#4fe0b0"],["gemini","Gemini","Google","First for creative writing and voice chat","#5cc8ff"],["claude","Claude","Anthropic","First for writing code and long jobs","#ff9d7a"],["perplexity","Perplexity","Perplexity AI","Answers with clear links to check","#c3a6ff"],["grok","Grok","SpaceX Super Intelligence","Reads new posts on X","#ffd23f"],["deepseek","DeepSeek","DeepSeek","Low price for your own product","#8fa8ff"],["qwen","Qwen","Alibaba Cloud","Strong in web search and voices","#ff8cc0"],["kimi","Kimi","Moonshot AI","Low-cost coding and websites","#b9ec4f"]];
+$('g').innerHTML=L.map((a,i)=>`<a class="ai" id="${a[0]}" href="${a[0]}.html" style="--b:${a[4]};--i:${i}"><b>${a[1]}</b><i>${a[2]}</i><p>${a[3]}</p><span class="go">Read the guide</span></a>`).join('');
+// Official logo files go in the logos folder, for example logos/chatgpt.png. A card shows its logo only if the file is there.
+L.forEach(a=>{const m=new Image();m.alt='';m.onload=()=>$(a[0]).prepend(m);m.src='logos/'+a[0]+'.png'});
+const J=[["code","Write code"],["auto","Automate tests"],["website","Build a website"],["video","Make a video"],["nocode","Make an app without coding"],["image","Make a picture"],["research","Do research"],["slides","Make a presentation"],["doc","Read a PDF"],["voice","Turn text into speech"],["cases","Write test cases"],["write","Write an email"]];
+const r=J.map(j=>`<a href="finder.html#${j[0]}">${j[1]}</a>`).join('');$('run').innerHTML=r+r.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
+$('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();location.href='finder.html'+(q?'#q='+encodeURIComponent(q):'')});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const W=["testing","make a video","app development","write code","make a picture","build a website"];let w=0,n=0,d=1;const t=()=>{const s=W[w];n+=d;$('q').placeholder=s.slice(0,n)||' ';let z=d>0?95:40;if(n>=s.length){d=-1;z=1500}else if(n<=0){d=1;w=(w+1)%W.length;z=300}setTimeout(t,z)};t()}
+}
+</script></body></html>
