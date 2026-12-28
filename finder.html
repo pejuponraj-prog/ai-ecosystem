@@ -20,7 +20,7 @@ header{background:var(--ink);color:#eaf7fb;padding:22px 0 34px}header .back{disp
 .how{padding:44px 0}.how ul{padding-left:20px;max-width:72ch}.how li{margin-bottom:8px}
 @media(max-width:680px){.pick{grid-template-columns:64px minmax(0,1fr)}.pick dl{grid-column:2}.no{font-size:36px}.box button{padding:0 14px}}
 </style></head><body>
-<header><div class="w"><a class="back" href="index.html">Back to all AI guides</a>
+<header><div class="w"><a class="back" href="index.html">All AI guides</a> <a class="back" style="margin-left:18px" href="steps.html">Step by step for developers and testers</a>
 <h1>Which AI is best for your job?</h1><p>Type the work you want to do. You will see the best AI tools for it, why, the price, and a prompt to copy.</p>
 <form class="box" id="f"><input id="q" type="search" autocomplete="off" placeholder="Try: testing, video, build an app" aria-label="What work do you want to do?"><button>Search</button></form>
 <div class="chips" id="roles" role="group" aria-label="Choose your role"></div></div></header>
@@ -117,6 +117,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)
 $('f').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)go(q)});
 $('q').addEventListener('input',()=>{const q=$('q').value.trim();if(q.length>2){const r=find(q);if(r.length){mark('');show(r[0],r.slice(1))}}});
 show(J[0],J.slice(1).filter(j=>j[2].includes('Developer')));
-self.__f=find;
+const hs=()=>{const j=J.find(x=>x[0]===location.hash.slice(1));if(j){mark('');show(j,J.filter(x=>x!==j&&x[2].split(' ').some(r=>j[2].includes(r))))}};addEventListener('hashchange',hs);hs();
 }
 </script></body></html>
