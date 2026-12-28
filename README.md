@@ -23,6 +23,7 @@ Simple guides to eight AI tools. Each page covers the tools, models, prices, lim
 
 - `index.html` is the first page. It links to all eight guides.
 - `finder.html` has a search box. Type a job, and it shows the best AI tools with sources.
+- `steps.html` shows how a developer and a tester can use AI at each step, with prompts.
 - Each guide is one HTML file. It works on phone and laptop.
 
 ## Please note
